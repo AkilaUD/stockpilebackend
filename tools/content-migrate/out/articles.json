@@ -1,0 +1,50 @@
+{
+  "source": "appareldotz-apparel-editorial-seed",
+  "locale": "en",
+  "categories": [
+    { "slug": "features", "name": "Features", "kind": "NewsArticle" },
+    { "slug": "appareldotz", "name": "ApparelDotz", "kind": "NewsArticle" },
+    { "slug": "guides", "name": "Guides", "kind": "NewsArticle" }
+  ],
+  "articles": [
+    {
+      "kind": "NewsArticle",
+      "slug": "welcome-to-appareldotz",
+      "title": "Welcome to ApparelDotz — world 1st apparel supplier base",
+      "excerpt": "ApparelDotz connects buyers with apparel materials and services: fabric, trims, packing, machines, capacity and more.",
+      "publishedAt": "2026-11-23T00:00:00Z",
+      "categories": ["appareldotz", "features"],
+      "tags": ["ApparelDotz", "Launch"],
+      "body": "<p>ApparelDotz.com caters only for apparel related materials and services. Build a materials list, publish products or services, and connect vendors with customers — 27×7.</p><p>We convert impossibles to reality.</p>",
+      "sourceUrl": null,
+      "sourceImages": null,
+      "heroFile": null
+    },
+    {
+      "kind": "NewsArticle",
+      "slug": "how-to-source-fabric-and-trims",
+      "title": "How to source fabric and trims on ApparelDotz",
+      "excerpt": "Use the supplier list and materials list to request quotes from fabric and trim vendors in one place.",
+      "publishedAt": "2026-11-23T00:00:00Z",
+      "categories": ["guides", "features"],
+      "tags": ["Fabric", "Trims", "RFQ"],
+      "body": "<p>Browse Fabric and Trims departments, add lines to your materials list, then send one RFQ. Suppliers reply with prices and lead times you can compare in your workspace.</p>",
+      "sourceUrl": null,
+      "sourceImages": null,
+      "heroFile": null
+    },
+    {
+      "kind": "NewsArticle",
+      "slug": "open-sewing-capacity-and-services",
+      "title": "Open sewing capacity and apparel services",
+      "excerpt": "Find CMT capacity, sample rooms, back offices in Sri Lanka, ERP support and more under Services.",
+      "publishedAt": "2026-11-23T00:00:00Z",
+      "categories": ["guides", "appareldotz"],
+      "tags": ["Services", "Capacity"],
+      "body": "<p>ApparelDotz lists open sewing capacities, warehouse solutions, back offices in SL, factory listings, thread shops, ERP support, and finance and taxation services alongside materials.</p>",
+      "sourceUrl": null,
+      "sourceImages": null,
+      "heroFile": null
+    }
+  ]
+}

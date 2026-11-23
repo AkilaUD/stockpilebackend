@@ -200,10 +200,18 @@ internal static class CatalogueSeeder
         string outDir = Path.GetDirectoryName(ResolveDatasetPath(configuration, environment.ContentRootPath))
             ?? throw new InvalidOperationException("Cannot locate the harvest output directory.");
         string manifestPath = Path.Combine(outDir, "media-manifest.json");
-        if (!File.Exists(manifestPath))
-            throw new InvalidOperationException($"Harvest media manifest missing at '{manifestPath}' — run harvest.mjs first.");
-        List<MediaManifestEntry> manifest = JsonSerializer.Deserialize<List<MediaManifestEntry>>(
-            await File.ReadAllTextAsync(manifestPath, ct), JsonOptions) ?? [];
+        List<MediaManifestEntry> manifest = [];
+        if (File.Exists(manifestPath))
+        {
+            manifest = JsonSerializer.Deserialize<List<MediaManifestEntry>>(
+                await File.ReadAllTextAsync(manifestPath, ct), JsonOptions) ?? [];
+        }
+        else if (dataset.Products.Any(p => (p.Images?.Count ?? 0) > 0))
+        {
+            throw new InvalidOperationException(
+                $"Harvest media manifest missing at '{manifestPath}' — run harvest.mjs first, "
+                + "or ship an empty media-manifest.json ([]) for text-only apparel samples.");
+        }
 
         DateTime seededAt = DateTime.UtcNow;
 
@@ -408,7 +416,23 @@ internal static class CatalogueSeeder
                         $"Product '{product.Slug}' references unknown category '{categoryPath ?? "(none)"}'.");
                 }
 
-                decimal price = decimal.Parse(product.Price, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture);
+                PriceState priceState = PriceStateFrom(product.PriceState);
+                decimal price = 0m;
+                if (!string.IsNullOrWhiteSpace(product.Price)
+                    && decimal.TryParse(
+                        product.Price,
+                        NumberStyles.AllowDecimalPoint,
+                        CultureInfo.InvariantCulture,
+                        out decimal parsedPrice))
+                {
+                    price = parsedPrice;
+                }
+                else
+                {
+                    // ApparelDotz sample seed ships PriceOnRequest / null amounts.
+                    priceState = PriceState.OnRequest;
+                }
+
                 int? leadTime = ParseLeadingInt(ProductSpecValue(product, "lead time days"));
                 Guid productId = Guid.CreateVersion7();
 
@@ -440,20 +464,20 @@ internal static class CatalogueSeeder
                     new ProductPrice
                     {
                         ProductId = productId,
-                        CurrencyCode = "LKR",
+                        CurrencyCode = string.IsNullOrWhiteSpace(product.Currency) ? "LKR" : product.Currency,
                         Amount = price,
-                        PriceState = PriceState.Public,
+                        PriceState = priceState,
                         EffectiveAt = seededAt,
-                        IsPublic = true,
+                        IsPublic = priceState == PriceState.Public,
                     },
                     new ProductPriceHistory
                     {
                         ProductId = productId,
-                        CurrencyCode = "LKR",
+                        CurrencyCode = string.IsNullOrWhiteSpace(product.Currency) ? "LKR" : product.Currency,
                         PreviousAmount = price,
                         NewAmount = price,
                         ChangedAt = seededAt,
-                        Reason = "Initial import from stockpile.lk (catalogue migration).",
+                        Reason = "Initial import from ApparelDotz apparel sample seed.",
                     },
                     new ProductStock
                     {
@@ -466,7 +490,7 @@ internal static class CatalogueSeeder
                     {
                         ProductId = productId,
                         Delta = 0,
-                        Reason = "Initial stock baseline from stockpile.lk (catalogue migration); not live-tracked.",
+                        Reason = "Initial stock baseline from ApparelDotz apparel sample seed; not live-tracked.",
                         OccurredAt = seededAt,
                     },
                 };
@@ -666,7 +690,19 @@ internal static class CatalogueSeeder
             "InStock" => StockState.InStock,
             "OutOfStock" => StockState.OutOfStock,
             "PreOrder" => StockState.MadeToOrder,
+            "EnquireForAvailability" => StockState.EnquireForAvailability,
             _ => StockState.EnquireForAvailability,
+        };
+
+    private static PriceState PriceStateFrom(string? priceState)
+        => priceState switch
+        {
+            "Public" => PriceState.Public,
+            "OnRequest" => PriceState.OnRequest,
+            "PriceOnRequest" => PriceState.OnRequest,
+            "BulkTiered" => PriceState.BulkTiered,
+            "Negotiable" => PriceState.Negotiable,
+            _ => PriceState.OnRequest,
         };
 
     private static UnitOfMeasure UnitFromLabel(string label)
@@ -695,9 +731,9 @@ internal static class CatalogueSeeder
     internal sealed record ProductRow(
         string Slug, string Url, string Sku, string Name, string? Brand, string? Manufacturer,
         List<CategoryRefRow> CategoryPath, string SupplierSlug, string SupplierName,
-        string Price, string Currency, string Availability, string PriceState,
+        string? Price, string Currency, string Availability, string? PriceState,
         string? Description, List<SpecRow> Specs, int? LeadTimeDays, string? Unit,
-        string? Material, string? Warranty, List<ImageRow> Images);
+        string? Material, string? Warranty, List<ImageRow>? Images);
 
     internal sealed record CategoryRefRow(string Name, string Slug);
 

@@ -1,0 +1,29 @@
+# Backend-local ignore — mirrors root policy; prevents accidental tracking of
+# build output and run logs (this repo historically committed bin/obj/logs).
+
+# Build
+**/bin/
+**/obj/
+**/TestResults/
+*.user
+.vs/
+*.DotSettings.user
+
+# Logs from local API/worker runs
+*.log
+*.err.log
+*.out.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+secrets.json
+user-secrets.json
+
+# Local storage / key rings
+.storage/
+**/dataprotection-keys/
