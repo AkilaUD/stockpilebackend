@@ -25,6 +25,9 @@ public sealed class EntitlementService(ISubscriptionsStore store)
     {
         ["directCalls"] = "direct calls",
         ["productUploads"] = "product uploads",
+        ["freeAdvertising"] = "free advertising",
+        ["boostPerDay"] = "daily boost",
+        ["websiteCreation"] = "website creation",
     };
 
     /// <summary>The supplier's current entitlements, or null when none apply.</summary>
