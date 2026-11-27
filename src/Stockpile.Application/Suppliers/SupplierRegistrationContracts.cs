@@ -11,7 +11,7 @@ namespace Stockpile.Application.Suppliers;
 /// </summary>
 public sealed record RegisterSupplierRequest(
     string Email,
-    string Password,
+    string? Password,
     string ContactFirstName,
     string ContactLastName,
     string Phone,
@@ -19,4 +19,8 @@ public sealed record RegisterSupplierRequest(
     string? RegistrationNumber,
     string? Website,
     IReadOnlyList<string> Categories,
-    string? DraftToken = null);
+    string? DraftToken = null,
+    // A Google ID token (api.md §2.1 POST /auth/google). When present the account is
+    // created from the Google-verified identity and no password is set; the email
+    // comes from Google, and Password is ignored.
+    string? GoogleCredential = null);

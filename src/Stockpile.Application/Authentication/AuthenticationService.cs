@@ -168,14 +168,22 @@ public sealed class AuthenticationService
         string firstName = request.ContactFirstName.Trim();
         string lastName = request.ContactLastName.Trim();
 
+        // With a Google credential the identity (and so the login email) is what Google
+        // verified; no password is set and the account is linked to the Google subject.
+        GoogleIdentityClaims? google = string.IsNullOrWhiteSpace(request.GoogleCredential)
+            ? null
+            : await VerifyGoogleCredentialAsync(request.GoogleCredential, cancellationToken);
+        string email = google?.Email.Trim() ?? request.Email;
+
         User user = await CreateAccountAsync(
-            request.Email,
-            request.Password,
+            email,
+            google is null ? request.Password ?? string.Empty : null,
             supplierRole.Code,
             firstName,
             lastName,
             request.Phone.Trim(),
-            cancellationToken);
+            cancellationToken,
+            googleSubject: google?.Subject);
 
         Guid supplierId = await _supplierRegistration.CreateSupplierAsync(
             new SupplierRegistrationDraft(
@@ -185,7 +193,7 @@ public sealed class AuthenticationService
                 Website: request.Website,
                 ContactPerson: $"{firstName} {lastName}".Trim(),
                 Phone: request.Phone.Trim(),
-                Email: request.Email.Trim(),
+                Email: email.Trim(),
                 CategoryIds: categoryIds),
             cancellationToken);
 
@@ -205,23 +213,25 @@ public sealed class AuthenticationService
     /// </summary>
     private async Task<User> CreateAccountAsync(
         string email,
-        string password,
+        string? password,
         string roleCode,
         string firstName,
         string lastName,
         string? phone,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string? googleSubject = null)
     {
         string normalizedEmail = NormalizeEmail(email);
 
-        if (await _userManager.FindByEmailAsync(normalizedEmail) is not null)
+        if (await _userManager.FindByEmailAsync(normalizedEmail) is not null
+            || (googleSubject is not null && await _googleAccounts.FindBySubjectAsync(googleSubject, cancellationToken) is not null))
         {
             throw new AppException(
                 ErrorCodes.ValidationFailed,
                 [new FieldError("email", "Duplicate", "An account with this email already exists.")]);
         }
 
-        if (await IsBreachCheckingEnabledAsync())
+        if (password is not null && await IsBreachCheckingEnabledAsync())
         {
             IPasswordBreachChecker checker = _services.GetRequiredService<IPasswordBreachChecker>();
             if (await checker.IsBreachedAsync(password, cancellationToken))
@@ -243,9 +253,13 @@ public sealed class AuthenticationService
             Phone = phone,
             PreferredLocale = "en",
             Status = UserStatus.Active,
+            GoogleSubject = googleSubject,
         };
 
-        IdentityResult created = await _userManager.CreateAsync(user, password);
+        // A Google-created account has no password; Identity's CreateAsync(user) stores none.
+        IdentityResult created = password is null
+            ? await _userManager.CreateAsync(user)
+            : await _userManager.CreateAsync(user, password);
         if (!created.Succeeded)
         {
             throw ToValidationFailure(created);
@@ -446,23 +460,7 @@ public sealed class AuthenticationService
     public async Task<LoginSucceeded> LoginWithGoogleAsync(
         GoogleLoginRequest request, string? ipAddress, string? userAgent, CancellationToken cancellationToken)
     {
-        if (string.IsNullOrWhiteSpace(_googleOptions.ClientId))
-        {
-            throw new AppException(ErrorCodes.GoogleSignInUnavailable);
-        }
-
-        GoogleIdentityClaims? claims = string.IsNullOrWhiteSpace(request.Credential)
-            ? null
-            : await _googleVerifier.VerifyAsync(request.Credential, _googleOptions.ClientId, cancellationToken);
-        if (claims is null)
-        {
-            throw new AppException(ErrorCodes.GoogleTokenInvalid);
-        }
-
-        if (!claims.EmailVerified)
-        {
-            throw new AppException(ErrorCodes.GoogleEmailUnverified);
-        }
+        GoogleIdentityClaims claims = await VerifyGoogleCredentialAsync(request.Credential, cancellationToken);
 
         User? user = await _googleAccounts.FindBySubjectAsync(claims.Subject, cancellationToken);
         if (user is null)
@@ -482,6 +480,34 @@ public sealed class AuthenticationService
         }
 
         return await CompleteSignInAsync(user, ipAddress, userAgent, cancellationToken);
+    }
+
+    /// <summary>
+    /// Verifies a Google ID token against the configured client id and refuses an
+    /// unverified Google email. Shared by sign-in and supplier sign-up, so both apply
+    /// the same rules.
+    /// </summary>
+    private async Task<GoogleIdentityClaims> VerifyGoogleCredentialAsync(string? credential, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(_googleOptions.ClientId))
+        {
+            throw new AppException(ErrorCodes.GoogleSignInUnavailable);
+        }
+
+        GoogleIdentityClaims? claims = string.IsNullOrWhiteSpace(credential)
+            ? null
+            : await _googleVerifier.VerifyAsync(credential, _googleOptions.ClientId, cancellationToken);
+        if (claims is null)
+        {
+            throw new AppException(ErrorCodes.GoogleTokenInvalid);
+        }
+
+        if (!claims.EmailVerified)
+        {
+            throw new AppException(ErrorCodes.GoogleEmailUnverified);
+        }
+
+        return claims;
     }
 
     /// <summary>

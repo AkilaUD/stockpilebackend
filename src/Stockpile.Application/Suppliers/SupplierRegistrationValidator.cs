@@ -19,8 +19,11 @@ public sealed class RegisterSupplierRequestValidator : AbstractValidator<Registe
             .EmailAddress().WithMessage("Enter a valid email address.")
             .MaximumLength(256);
 
+        // Google-created supplier accounts have no password; the email-and-password
+        // path must still supply one.
         RuleFor(request => request.Password)
-            .NotEmpty().WithMessage("Choose a password.");
+            .NotEmpty().WithMessage("Choose a password.")
+            .When(request => string.IsNullOrWhiteSpace(request.GoogleCredential));
 
         RuleFor(request => request.ContactFirstName)
             .NotEmpty().WithMessage("Enter the contact's first name.")
