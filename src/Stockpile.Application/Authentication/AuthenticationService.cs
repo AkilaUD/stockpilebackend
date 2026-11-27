@@ -47,6 +47,9 @@ public sealed class AuthenticationService
     private readonly IServiceProvider _services;
     private readonly TimeProvider _time;
     private readonly AuthOptions _options;
+    private readonly IGoogleIdTokenVerifier _googleVerifier;
+    private readonly IGoogleAccountStore _googleAccounts;
+    private readonly GoogleSignInOptions _googleOptions;
     private readonly int _lockoutThreshold;
 
     public AuthenticationService(
@@ -66,8 +69,14 @@ public sealed class AuthenticationService
         IServiceProvider services,
         TimeProvider time,
         IOptions<AuthOptions> options,
-        IOptions<IdentityOptions> identityOptions)
+        IOptions<IdentityOptions> identityOptions,
+        IGoogleIdTokenVerifier googleVerifier,
+        IGoogleAccountStore googleAccounts,
+        IOptions<GoogleSignInOptions> googleOptions)
     {
+        _googleVerifier = googleVerifier;
+        _googleAccounts = googleAccounts;
+        _googleOptions = googleOptions.Value;
         _userManager = userManager;
         _roleStore = roleStore;
         _sessions = sessions;
@@ -377,6 +386,17 @@ public sealed class AuthenticationService
             }
         }
 
+        return await CompleteSignInAsync(user, ipAddress, userAgent, cancellationToken);
+    }
+
+    /// <summary>
+    /// Creates the server-side session, the refresh chain and the audit trail for
+    /// a user who has just proven who they are (password or Google). Shared by
+    /// every sign-in path so each one issues an identical session.
+    /// </summary>
+    private async Task<LoginSucceeded> CompleteSignInAsync(
+        User user, string? ipAddress, string? userAgent, CancellationToken cancellationToken)
+    {
         LoginSession session = await _sessions.CreateAsync(
             user.PublicId, TimeSpan.FromHours(_options.AbsoluteSessionHours), ipAddress, userAgent, cancellationToken);
 
@@ -405,6 +425,142 @@ public sealed class AuthenticationService
             refreshToken,
             refreshExpiresAt);
     }
+
+    // ---- Google sign-in (api.md §2.1 POST /auth/google) ----------------------
+
+    /// <summary>
+    /// Signs in with a Google-verified identity. Resolution order:
+    /// <list type="number">
+    ///   <item>An account already linked to this Google subject signs straight in.</item>
+    ///   <item>No account with this verified email: a buyer account is created with no
+    ///   password, so it can only ever be entered through Google (or a later password reset).</item>
+    ///   <item>A password account with this email that has never been linked: the
+    ///   password must be confirmed once, through the normal credential path (lockout,
+    ///   failure counting, the same session). Only then is the Google subject stored.
+    ///   The email address alone never links an account: registration does not verify
+    ///   email ownership, so a squatter could hold the password of a not-yet-registered
+    ///   person's address.</item>
+    /// </list>
+    /// Unverified Google emails are refused outright.
+    /// </summary>
+    public async Task<LoginSucceeded> LoginWithGoogleAsync(
+        GoogleLoginRequest request, string? ipAddress, string? userAgent, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(_googleOptions.ClientId))
+        {
+            throw new AppException(ErrorCodes.GoogleSignInUnavailable);
+        }
+
+        GoogleIdentityClaims? claims = string.IsNullOrWhiteSpace(request.Credential)
+            ? null
+            : await _googleVerifier.VerifyAsync(request.Credential, _googleOptions.ClientId, cancellationToken);
+        if (claims is null)
+        {
+            throw new AppException(ErrorCodes.GoogleTokenInvalid);
+        }
+
+        if (!claims.EmailVerified)
+        {
+            throw new AppException(ErrorCodes.GoogleEmailUnverified);
+        }
+
+        User? user = await _googleAccounts.FindBySubjectAsync(claims.Subject, cancellationToken);
+        if (user is null)
+        {
+            User? byEmail = await _userManager.FindByEmailAsync(NormalizeEmail(claims.Email));
+            if (byEmail is not null)
+            {
+                return await LinkGoogleAccountAsync(byEmail, claims, request.Password, ipAddress, userAgent, cancellationToken);
+            }
+
+            user = await CreateGoogleAccountAsync(claims, cancellationToken);
+        }
+
+        if (user.Status != UserStatus.Active)
+        {
+            throw new AppException(ErrorCodes.InvalidCredentials);
+        }
+
+        return await CompleteSignInAsync(user, ipAddress, userAgent, cancellationToken);
+    }
+
+    /// <summary>
+    /// Links a password account to Google. The password is verified by the normal
+    /// login path (so wrong guesses count toward lockout exactly as on the password
+    /// form); the session it issues is the session this sign-in returns. An account
+    /// already linked to a different Google subject, or one with no password to
+    /// confirm, is refused as invalid credentials.
+    /// </summary>
+    private async Task<LoginSucceeded> LinkGoogleAccountAsync(
+        User user, GoogleIdentityClaims claims, string? password, string? ipAddress, string? userAgent, CancellationToken cancellationToken)
+    {
+        if (user.GoogleSubject is not null || string.IsNullOrEmpty(user.PasswordHash))
+        {
+            throw new AppException(ErrorCodes.InvalidCredentials);
+        }
+
+        if (string.IsNullOrEmpty(password))
+        {
+            throw new AppException(ErrorCodes.GoogleLinkRequired);
+        }
+
+        LoginSucceeded result = await LoginAsync(
+            new LoginRequest(user.Email, password), ipAddress, userAgent, cancellationToken);
+
+        user.GoogleSubject = claims.Subject;
+        IdentityResult linked = await _userManager.UpdateAsync(user);
+        if (!linked.Succeeded)
+        {
+            throw ToValidationFailure(linked);
+        }
+
+        await _audit.RecordAsync(new AuditEntry(
+            "auth.google.link", "User", user.PublicId.ToString(), AuditResult.Success), cancellationToken);
+        return result;
+    }
+
+    /// <summary>
+    /// Creates the buyer account for a first-time Google sign-in. Google has verified
+    /// the address, so it is confirmed at creation; the account has no password.
+    /// </summary>
+    private async Task<User> CreateGoogleAccountAsync(GoogleIdentityClaims claims, CancellationToken cancellationToken)
+    {
+        Role registeredRole = await ResolveRoleAsync(
+            _options.RegisteredUserRole, "Auth:RegisteredUserRole", cancellationToken);
+
+        string email = claims.Email.Trim();
+        var user = new User
+        {
+            PublicId = Guid.NewGuid(),
+            Email = email,
+            EmailNormalized = NormalizeEmail(email),
+            EmailConfirmedAt = _time.GetUtcNow().UtcDateTime,
+            FirstName = Truncate(claims.GivenName ?? email.Split('@', 2)[0], 100),
+            LastName = Truncate(claims.FamilyName ?? string.Empty, 100),
+            PreferredLocale = "en",
+            Status = UserStatus.Active,
+            GoogleSubject = claims.Subject,
+        };
+
+        IdentityResult created = await _userManager.CreateAsync(user);
+        if (!created.Succeeded)
+        {
+            throw ToValidationFailure(created);
+        }
+
+        IdentityResult roleAssigned = await _userManager.AddToRoleAsync(user, registeredRole.Code);
+        if (!roleAssigned.Succeeded)
+        {
+            throw ToValidationFailure(roleAssigned);
+        }
+
+        await _audit.RecordAsync(new AuditEntry(
+            "auth.register.google", "User", user.PublicId.ToString(), AuditResult.Success), cancellationToken);
+        return user;
+    }
+
+    private static string Truncate(string value, int maxLength)
+        => value.Length <= maxLength ? value : value[..maxLength];
 
     // ---- Refresh rotation (task 1.40, threat-model T1.4, A8/A9) -------------
 

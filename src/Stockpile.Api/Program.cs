@@ -370,6 +370,7 @@ try
     // itself is wired by AuthenticationConfiguration below (1.34).
     builder.Services.AddStockpileIdentity(builder.Configuration);
     builder.Services.Configure<AuthOptions>(builder.Configuration.GetSection(AuthOptions.SectionName));
+    builder.Services.Configure<GoogleSignInOptions>(builder.Configuration.GetSection(GoogleSignInOptions.SectionName));
     builder.Services.Configure<PasswordPolicyOptions>(
         builder.Configuration.GetSection(PasswordPolicyOptions.SectionName));
     builder.Services.AddScoped<AuthenticationService>();

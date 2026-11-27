@@ -164,6 +164,35 @@ public sealed partial class AuthController : ControllerBase
             userAgent: HttpContext.Request.Headers.UserAgent.ToString(),
             cancellationToken);
 
+        return await SignedInResponseAsync(result);
+    }
+
+    /// <summary>
+    /// Google sign-in (api.md §2.1): the Google ID token from the sign-in button,
+    /// verified server-side. Returns the same session cookies and login body as
+    /// <c>POST /auth/login</c>. Rate-limited like login, since it answers the same
+    /// question (who is this?) and can carry a password for account linking.
+    /// </summary>
+    [HttpPost("google")]
+    [AllowAnonymous] // public credential exchange — explicit, never implicit (T6.1)
+    [EnableRateLimiting(RateLimitPolicies.AuthLogin)]
+    public async Task<IActionResult> GoogleLogin([FromBody] GoogleLoginRequest request, CancellationToken cancellationToken)
+    {
+        var result = await _auth.LoginWithGoogleAsync(
+            request,
+            ipAddress: HttpContext.Connection.RemoteIpAddress?.ToString(),
+            userAgent: HttpContext.Request.Headers.UserAgent.ToString(),
+            cancellationToken);
+
+        return await SignedInResponseAsync(result);
+    }
+
+    /// <summary>
+    /// Issues the session cookie, the refresh cookie and the antiforgery token for a
+    /// successful sign-in, and shapes the login response. Shared by every sign-in path.
+    /// </summary>
+    private async Task<IActionResult> SignedInResponseAsync(AuthenticationService.LoginSucceeded result)
+    {
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, result.Principal);
         IssueRefreshCookie(result.RefreshToken, result.RefreshExpiresAt);
         // SignInAsync does not update HttpContext.User within the same request,

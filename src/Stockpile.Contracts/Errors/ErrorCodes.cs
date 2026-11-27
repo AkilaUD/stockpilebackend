@@ -22,6 +22,10 @@ public static class ErrorCodes
     public const string Unauthenticated = "UNAUTHENTICATED";
     public const string AntiforgeryFailed = "ANTIFORGERY_FAILED";
     public const string ResetTokenInvalid = "INVALID_RESET_TOKEN";
+    public const string GoogleSignInUnavailable = "GOOGLE_SIGNIN_UNAVAILABLE";
+    public const string GoogleTokenInvalid = "GOOGLE_TOKEN_INVALID";
+    public const string GoogleEmailUnverified = "GOOGLE_EMAIL_UNVERIFIED";
+    public const string GoogleLinkRequired = "GOOGLE_LINK_REQUIRED";
 
     // ---- Authorization ----
     public const string InsufficientCapability = "INSUFFICIENT_CAPABILITY";
@@ -108,6 +112,12 @@ public static class ErrorCodes
         // Same discipline for the one-time verification token (task 1.38): the
         // reason a token is dead is never revealed.
         new(VerificationTokenInvalid, "The verification link is invalid or has expired. Request a new one.", 400),
+        new(GoogleSignInUnavailable, "Sign in with Google is not available right now. Use your email and password.", 503),
+        new(GoogleTokenInvalid, "We could not verify your Google sign-in. Try again.", 401),
+        new(GoogleEmailUnverified, "Google has not verified this email address. Verify it with Google, then try again.", 403),
+        // Not a failure the user caused by a bad value: the account exists with a
+        // password, so the client must ask for it once to link Google.
+        new(GoogleLinkRequired, "An account with this email already exists. Enter its password once to link Google sign-in.", 409),
 
         new(InsufficientCapability, "Your role does not allow this action. Ask an organisation administrator if you need access.", 403),
         new(NotOrganizationMember, "You are not a member of this organisation.", 403),

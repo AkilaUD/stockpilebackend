@@ -22,6 +22,12 @@ public sealed class User : AuditableEntity
     /// <summary>Set when the verification link was consumed; null = unverified.</summary>
     public DateTime? EmailConfirmedAt { get; set; }
 
+    /// <summary>
+    /// Google account id (the ID token's <c>sub</c>), set when this account signs in
+    /// with Google. Null for accounts that have never used Google. Unique when present.
+    /// </summary>
+    public string? GoogleSubject { get; set; }
+
     /// <summary>Hashed password (nvarchar(max)). Never written to any log sink (§13.4).</summary>
     public string PasswordHash { get; set; } = string.Empty;
 

@@ -1701,6 +1701,10 @@ namespace Stockpile.Infrastructure.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<string>("GoogleSubject")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -1757,6 +1761,11 @@ namespace Stockpile.Infrastructure.Migrations
                     b.HasIndex("EmailNormalized")
                         .IsUnique()
                         .HasDatabaseName("UX_Users_EmailNormalized");
+
+                    b.HasIndex("GoogleSubject")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Users_GoogleSubject")
+                        .HasFilter("[GoogleSubject] IS NOT NULL");
 
                     b.ToTable("Users", null, t =>
                         {

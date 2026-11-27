@@ -47,6 +47,11 @@ public static class DatabaseStartupExtensions
         // Task 1.36 — server-side session rows + permission resolution over the
         // same scoped context the cookie hook and identity payload run in.
         services.AddScoped<ILoginSessionStore, LoginSessionStore>();
+
+        // Google sign-in: the verifier is stateless (Google's keys are cached by the
+        // library); the account lookup runs over the request's own context.
+        services.AddSingleton<IGoogleIdTokenVerifier, GoogleIdTokenVerifier>();
+        services.AddScoped<IGoogleAccountStore, GoogleAccountStore>();
         services.AddScoped<IUserPermissionStore, UserPermissionStore>();
 
         // Task 1.37 — password-reset tokens: hashed at rest, single-use, short

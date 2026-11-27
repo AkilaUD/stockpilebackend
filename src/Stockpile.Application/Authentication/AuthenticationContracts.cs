@@ -16,6 +16,14 @@ public sealed record RegisterRequest(string Email, string Password, string? Draf
 public sealed record LoginRequest(string Email, string Password);
 
 /// <summary>
+/// Google sign-in (api.md §2.1 <c>POST /auth/google</c>): the Google ID token from
+/// the sign-in button. <paramref name="Password"/> is only sent when the verified
+/// email belongs to an existing password account that has not been linked to
+/// Google yet; the password is confirmed once, and the link is then stored.
+/// </summary>
+public sealed record GoogleLoginRequest(string Credential, string? Password = null);
+
+/// <summary>
 /// Password reset step 1 (task 1.37, threat-model T1.5): the email to send the
 /// reset token to. Answers 202 for unknown and known accounts alike (A4).
 /// </summary>

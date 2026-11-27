@@ -29,6 +29,7 @@ public sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(x => x.Phone).HasMaxLength(30);
         builder.Property(x => x.PreferredLocale).HasMaxLength(10).IsRequired();
         builder.Property(x => x.TwoFactorSecret).HasMaxLength(64); // base32 RFC 6238 secret (task 1.44)
+        builder.Property(x => x.GoogleSubject).HasMaxLength(255);
         builder.Property(x => x.Status).HasEnumString();
         builder.Property(x => x.RowVersion).IsRowVersion();
 
@@ -36,5 +37,11 @@ public sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasIndex(x => x.EmailNormalized)
             .IsUnique()
             .HasDatabaseName("UX_Users_EmailNormalized");
+
+        // One Google account links to one Stockpile account; nulls (never linked) are unconstrained.
+        builder.HasIndex(x => x.GoogleSubject)
+            .IsUnique()
+            .HasFilter("[GoogleSubject] IS NOT NULL")
+            .HasDatabaseName("UX_Users_GoogleSubject");
     }
 }
