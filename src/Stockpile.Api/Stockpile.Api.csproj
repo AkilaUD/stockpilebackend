@@ -35,14 +35,31 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\..\tools\catalogue-migrate\out\**\*">
+    <!-- The seed datasets live in backend/tools when this repository is checked out
+         on its own, or in <repo-root>/tools when backend/ sits beside them in the
+         monorepo. The backend-local copy wins; the monorepo path is the fallback. -->
+    <Content Include="..\..\tools\catalogue-migrate\out\**\*"
+             Condition="Exists('$(MSBuildThisFileDirectory)..\..\tools\catalogue-migrate\out')">
+      <Link>tools\catalogue-migrate\out\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\..\tools\catalogue-migrate\out\**\*"
+             Condition="!Exists('$(MSBuildThisFileDirectory)..\..\tools\catalogue-migrate\out')">
       <Link>tools\catalogue-migrate\out\%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
     <!-- Both migration datasets must travel with the app: the seeders resolve
          them beside the content root, so a publish without them fails at boot. -->
-    <Content Include="..\..\tools\content-migrate\out\**\*">
+    <Content Include="..\..\tools\content-migrate\out\**\*"
+             Condition="Exists('$(MSBuildThisFileDirectory)..\..\tools\content-migrate\out')">
+      <Link>tools\content-migrate\out\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="..\..\..\tools\content-migrate\out\**\*"
+             Condition="!Exists('$(MSBuildThisFileDirectory)..\..\tools\content-migrate\out')">
       <Link>tools\content-migrate\out\%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>

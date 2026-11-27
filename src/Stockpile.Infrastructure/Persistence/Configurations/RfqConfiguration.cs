@@ -33,7 +33,7 @@ public sealed class RfqConfiguration : IEntityTypeConfiguration<Rfq>
         builder.Property(x => x.DeliveryLocationText).HasMaxLength(300);
         builder.Property(x => x.BudgetAmount).HasPrecision(18, 4);
         builder.Property(x => x.CurrencyCode).HasMaxLength(3);
-        builder.Property(x => x.SiteConditions).HasMaxLength(500);
+        builder.Property(x => x.ProductionNotes).HasMaxLength(500);
         builder.Property(x => x.SpecialInstructions).HasMaxLength(2000);
         builder.Property(x => x.CancelReason).HasMaxLength(400);
         builder.Property(x => x.Status).HasEnumString();

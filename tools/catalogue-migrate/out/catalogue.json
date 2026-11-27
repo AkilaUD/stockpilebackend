@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T06:11:15.053688+00:00",
+  "generatedAt": "2026-11-27T13:39:12.048244+00:00",
   "source": "appareldotz-apparel-sample-seed",
   "counts": {
     "categories": 13,
@@ -298,9 +298,37 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Composition",
+          "value": "100% cotton"
+        },
+        {
+          "label": "GSM",
+          "value": "180"
+        },
+        {
+          "label": "Width (cm)",
+          "value": "180"
+        },
+        {
+          "label": "Construction",
+          "value": "Single jersey knit"
+        },
+        {
+          "label": "Colour",
+          "value": "Solid dyed"
+        },
+        {
+          "label": "MOQ",
+          "value": "500"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "21"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 21,
       "unit": "Kg",
       "material": "Cotton",
       "warranty": "N/A",
@@ -342,9 +370,37 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Composition",
+          "value": "100% polyester"
+        },
+        {
+          "label": "GSM",
+          "value": "220"
+        },
+        {
+          "label": "Width (cm)",
+          "value": "170"
+        },
+        {
+          "label": "Construction",
+          "value": "Interlock knit"
+        },
+        {
+          "label": "Colour",
+          "value": "Solid dyed"
+        },
+        {
+          "label": "MOQ",
+          "value": "500"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "21"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 21,
       "unit": "Kg",
       "material": "Polyester",
       "warranty": "N/A",
@@ -386,9 +442,37 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Composition",
+          "value": "55% linen, 45% cotton"
+        },
+        {
+          "label": "GSM",
+          "value": "140"
+        },
+        {
+          "label": "Width (cm)",
+          "value": "145"
+        },
+        {
+          "label": "Construction",
+          "value": "Plain weave"
+        },
+        {
+          "label": "Colour",
+          "value": "Yarn dyed"
+        },
+        {
+          "label": "MOQ",
+          "value": "500"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "21"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 21,
       "unit": "Meters",
       "material": "Linen blend",
       "warranty": "N/A",
@@ -430,9 +514,37 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Composition",
+          "value": "95% cotton, 5% elastane"
+        },
+        {
+          "label": "GSM",
+          "value": "240"
+        },
+        {
+          "label": "Width (cm)",
+          "value": "90"
+        },
+        {
+          "label": "Construction",
+          "value": "1x1 rib knit"
+        },
+        {
+          "label": "Colour",
+          "value": "Solid dyed"
+        },
+        {
+          "label": "MOQ",
+          "value": "500"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "21"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 21,
       "unit": "Kg",
       "material": "Cotton",
       "warranty": "N/A",
@@ -474,9 +586,37 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Composition",
+          "value": "98% cotton, 2% elastane"
+        },
+        {
+          "label": "GSM",
+          "value": "370"
+        },
+        {
+          "label": "Width (cm)",
+          "value": "150"
+        },
+        {
+          "label": "Construction",
+          "value": "3/1 twill weave"
+        },
+        {
+          "label": "Colour",
+          "value": "Indigo"
+        },
+        {
+          "label": "MOQ",
+          "value": "500"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "21"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 21,
       "unit": "Meters",
       "material": "Cotton",
       "warranty": "N/A",
@@ -518,9 +658,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Trim Type",
+          "value": "Zipper"
+        },
+        {
+          "label": "Size",
+          "value": "#5 coil"
+        },
+        {
+          "label": "Finish",
+          "value": "Metal-look"
+        },
+        {
+          "label": "MOQ",
+          "value": "1000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 14,
       "unit": "Nos.",
       "material": "Metal/plastic",
       "warranty": "N/A",
@@ -562,9 +722,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Trim Type",
+          "value": "Button"
+        },
+        {
+          "label": "Size",
+          "value": "18L (11.5 mm)"
+        },
+        {
+          "label": "Finish",
+          "value": "Matt"
+        },
+        {
+          "label": "MOQ",
+          "value": "1000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 14,
       "unit": "Gross",
       "material": "Resin",
       "warranty": "N/A",
@@ -606,9 +786,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Trim Type",
+          "value": "Label"
+        },
+        {
+          "label": "Size",
+          "value": "Custom"
+        },
+        {
+          "label": "Finish",
+          "value": "Damask woven"
+        },
+        {
+          "label": "MOQ",
+          "value": "1000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 14,
       "unit": "Nos.",
       "material": "Polyester",
       "warranty": "N/A",
@@ -650,9 +850,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Trim Type",
+          "value": "Label"
+        },
+        {
+          "label": "Size",
+          "value": "Standard care set"
+        },
+        {
+          "label": "Finish",
+          "value": "Printed satin"
+        },
+        {
+          "label": "MOQ",
+          "value": "1000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 14,
       "unit": "Nos.",
       "material": "Satin",
       "warranty": "N/A",
@@ -694,9 +914,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Trim Type",
+          "value": "Elastic"
+        },
+        {
+          "label": "Size",
+          "value": "25 mm"
+        },
+        {
+          "label": "Finish",
+          "value": "Knitted"
+        },
+        {
+          "label": "MOQ",
+          "value": "1000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 14,
       "unit": "Meters",
       "material": "Elastic",
       "warranty": "N/A",
@@ -738,9 +978,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Packing Type",
+          "value": "Poly bag"
+        },
+        {
+          "label": "Dimensions",
+          "value": "45 x 60 cm"
+        },
+        {
+          "label": "Finish",
+          "value": "Self-adhesive seal"
+        },
+        {
+          "label": "MOQ",
+          "value": "5000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "10"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 10,
       "unit": "Nos.",
       "material": "PE",
       "warranty": "N/A",
@@ -782,9 +1042,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Packing Type",
+          "value": "Hanger"
+        },
+        {
+          "label": "Dimensions",
+          "value": "42 cm"
+        },
+        {
+          "label": "Finish",
+          "value": "Notched"
+        },
+        {
+          "label": "MOQ",
+          "value": "5000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "10"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 10,
       "unit": "Nos.",
       "material": "Plastic",
       "warranty": "N/A",
@@ -826,9 +1106,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Packing Type",
+          "value": "Tissue"
+        },
+        {
+          "label": "Dimensions",
+          "value": "50 x 75 cm"
+        },
+        {
+          "label": "Finish",
+          "value": "Acid free"
+        },
+        {
+          "label": "MOQ",
+          "value": "5000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "10"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 10,
       "unit": "Pack",
       "material": "Paper",
       "warranty": "N/A",
@@ -870,9 +1170,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Packing Type",
+          "value": "Carton"
+        },
+        {
+          "label": "Dimensions",
+          "value": "60 x 40 x 40 cm"
+        },
+        {
+          "label": "Finish",
+          "value": "5-ply"
+        },
+        {
+          "label": "MOQ",
+          "value": "5000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "10"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 10,
       "unit": "Nos.",
       "material": "Corrugated",
       "warranty": "N/A",
@@ -914,9 +1234,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Machine Type",
+          "value": "Lockstitch"
+        },
+        {
+          "label": "Condition",
+          "value": "New"
+        },
+        {
+          "label": "Power (V)",
+          "value": "220"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "30"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 30,
       "unit": "Nos.",
       "material": "Steel",
       "warranty": "N/A",
@@ -958,9 +1298,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Machine Type",
+          "value": "Overlock"
+        },
+        {
+          "label": "Condition",
+          "value": "New"
+        },
+        {
+          "label": "Power (V)",
+          "value": "220"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "30"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 30,
       "unit": "Nos.",
       "material": "Steel",
       "warranty": "N/A",
@@ -1002,9 +1362,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Machine Type",
+          "value": "Coverstitch"
+        },
+        {
+          "label": "Condition",
+          "value": "New"
+        },
+        {
+          "label": "Power (V)",
+          "value": "220"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "30"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 30,
       "unit": "Nos.",
       "material": "Steel",
       "warranty": "N/A",
@@ -1046,9 +1426,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Machine Type",
+          "value": "Fusing press"
+        },
+        {
+          "label": "Condition",
+          "value": "New"
+        },
+        {
+          "label": "Power (V)",
+          "value": "380"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "30"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 30,
       "unit": "Nos.",
       "material": "Steel",
       "warranty": "N/A",
@@ -1090,9 +1490,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 7,
       "unit": "Set",
       "material": "Card",
       "warranty": "N/A",
@@ -1134,9 +1542,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 7,
       "unit": "Set",
       "material": "Plastic",
       "warranty": "N/A",
@@ -1178,9 +1594,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "100"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "3"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 3,
       "unit": "Kg",
       "material": "Mixed",
       "warranty": "N/A",
@@ -1222,9 +1646,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "100"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "3"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 3,
       "unit": "Lot",
       "material": "Mixed",
       "warranty": "N/A",
@@ -1266,9 +1698,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 7,
       "unit": "Dozen",
       "material": "Service",
       "warranty": "N/A",
@@ -1310,9 +1750,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 7,
       "unit": "Style",
       "material": "Service",
       "warranty": "N/A",
@@ -1354,9 +1802,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 7,
       "unit": "Day",
       "material": "Service",
       "warranty": "N/A",
@@ -1398,9 +1854,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "10"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 7,
       "unit": "Nos.",
       "material": "PVC",
       "warranty": "N/A",
@@ -1442,9 +1906,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "10"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 7,
       "unit": "Pack",
       "material": "Steel",
       "warranty": "N/A",
@@ -1486,9 +1958,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 14,
       "unit": "Month",
       "material": "Service",
       "warranty": "N/A",
@@ -1530,9 +2010,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 14,
       "unit": "Month",
       "material": "Service",
       "warranty": "N/A",
@@ -1574,9 +2062,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "30"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 30,
       "unit": "Lot",
       "material": "Service",
       "warranty": "N/A",
@@ -1618,9 +2114,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Thread Type",
+          "value": "Poly-core spun"
+        },
+        {
+          "label": "Thread Count",
+          "value": "40/2"
+        },
+        {
+          "label": "Length (m)",
+          "value": "5000"
+        },
+        {
+          "label": "MOQ",
+          "value": "100"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 7,
       "unit": "Cone",
       "material": "Polyester",
       "warranty": "N/A",
@@ -1662,9 +2178,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Thread Type",
+          "value": "Rayon embroidery"
+        },
+        {
+          "label": "Thread Count",
+          "value": "120/2"
+        },
+        {
+          "label": "Length (m)",
+          "value": "1000"
+        },
+        {
+          "label": "MOQ",
+          "value": "100"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 7,
       "unit": "Set",
       "material": "Rayon",
       "warranty": "N/A",
@@ -1706,9 +2242,29 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "Thread Type",
+          "value": "Polyester overlock"
+        },
+        {
+          "label": "Thread Count",
+          "value": "Tex 27"
+        },
+        {
+          "label": "Length (m)",
+          "value": "5000"
+        },
+        {
+          "label": "MOQ",
+          "value": "100"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 7,
       "unit": "Cone",
       "material": "Polyester",
       "warranty": "N/A",
@@ -1750,9 +2306,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 14,
       "unit": "Project",
       "material": "Service",
       "warranty": "N/A",
@@ -1794,9 +2358,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 14,
       "unit": "Day",
       "material": "Service",
       "warranty": "N/A",
@@ -1838,9 +2410,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "3"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 3,
       "unit": "Hour",
       "material": "Service",
       "warranty": "N/A",
@@ -1882,9 +2462,17 @@
         {
           "label": "Country of Origin",
           "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "3"
         }
       ],
-      "leadTimeDays": null,
+      "leadTimeDays": 3,
       "unit": "Day",
       "material": "Service",
       "warranty": "N/A",

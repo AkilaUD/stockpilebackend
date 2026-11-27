@@ -1,31 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Projects\\home dev\\open\\backend\\src\\Stockpile.Domain\\Stockpile.Domain.csproj": {}
+    "D:\\projects\\home dev\\open\\backend\\src\\Stockpile.Domain\\Stockpile.Domain.csproj": {}
   },
   "projects": {
-    "D:\\Projects\\home dev\\open\\backend\\src\\Stockpile.Domain\\Stockpile.Domain.csproj": {
+    "D:\\projects\\home dev\\open\\backend\\src\\Stockpile.Domain\\Stockpile.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Projects\\home dev\\open\\backend\\src\\Stockpile.Domain\\Stockpile.Domain.csproj",
+        "projectUniqueName": "D:\\projects\\home dev\\open\\backend\\src\\Stockpile.Domain\\Stockpile.Domain.csproj",
         "projectName": "Stockpile.Domain",
-        "projectPath": "D:\\Projects\\home dev\\open\\backend\\src\\Stockpile.Domain\\Stockpile.Domain.csproj",
-        "packagesPath": "C:\\Users\\Akila_PC\\.nuget\\packages\\",
-        "outputPath": "D:\\Projects\\home dev\\open\\backend\\src\\Stockpile.Domain\\obj\\",
+        "projectPath": "D:\\projects\\home dev\\open\\backend\\src\\Stockpile.Domain\\Stockpile.Domain.csproj",
+        "packagesPath": "C:\\Users\\Lenovo\\.nuget\\packages\\",
+        "outputPath": "D:\\projects\\home dev\\open\\backend\\src\\Stockpile.Domain\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Akila_PC\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\Lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -68,7 +62,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Users\\Lenovo\\.dotnet-sdk\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

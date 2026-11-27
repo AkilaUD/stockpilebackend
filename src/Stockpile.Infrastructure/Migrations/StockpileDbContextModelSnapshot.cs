@@ -735,7 +735,7 @@ namespace Stockpile.Infrastructure.Migrations
                         {
                             t.HasCheckConstraint("CK_SupplierAudiencePolicies_AppliesTo", "[AppliesTo] IN ('AllProducts', 'SelectedProducts')");
 
-                            t.HasCheckConstraint("CK_SupplierAudiencePolicies_Audience", "[Audience] IN ('Contractors', 'Architects', 'Consultants', 'Developers', 'Everyone')");
+                            t.HasCheckConstraint("CK_SupplierAudiencePolicies_Audience", "[Audience] IN ('Brands', 'Manufacturers', 'Merchandisers', 'SourcingAgents', 'Everyone', 'Designers')");
 
                             t.HasCheckConstraint("CK_SupplierAudiencePolicies_Visibility", "[Visibility] IN ('Prices', 'FullDetails')");
                         });
@@ -2787,6 +2787,10 @@ namespace Stockpile.Infrastructure.Migrations
                     b.Property<Guid>("OrganizationId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ProductionNotes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<Guid?>("ProjectId")
                         .HasColumnType("uniqueidentifier");
 
@@ -2803,10 +2807,6 @@ namespace Stockpile.Infrastructure.Migrations
                         .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
-
-                    b.Property<string>("SiteConditions")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Source")
                         .IsRequired()

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Stockpile.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+91f1722776b3924277427cdc55ad19edaa792a65")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+450c8e6dac89bbdefe1443d77443594776b1f38e")]
 [assembly: System.Reflection.AssemblyProductAttribute("Stockpile.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Stockpile.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

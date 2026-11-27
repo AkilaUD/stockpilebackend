@@ -10,6 +10,14 @@ Use these scripts after the ApparelDotz catalogue/content seed files are in plac
 | `tools/catalogue-migrate/out/media-manifest.json` | `[]` (text-only sample; no product photos required) |
 | `tools/content-migrate/out/articles.json` | 3 ApparelDotz editorial articles |
 
+## What the soft reset clears
+
+Catalogue, suppliers, content, subscription plans and orders/RFQs, plus the old units of
+measure and every `MediaAssets` row harvested from the old storefront (`stockpile.lk`).
+Users, organizations and roles are kept. The seeder then re-creates the apparel units
+(yard, dozen, cone, roll, set ...), department attributes, supplier categories and
+service areas.
+
 ## Full LocalDB wipe + reseed (recommended)
 
 From the **backend** repo root:

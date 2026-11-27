@@ -62,11 +62,12 @@ public enum VerificationState
 /// <summary>Default audience of a supplier's public page (domain-model §3.4).</summary>
 public enum SupplierAudience
 {
-    Contractors = 0,
-    Architects = 1,
-    Consultants = 2,
-    Developers = 3,
+    Brands = 0,
+    Manufacturers = 1,
+    Merchandisers = 2,
+    SourcingAgents = 3,
     Everyone = 4,
+    Designers = 5,
 }
 
 /// <summary>Scope of an audience policy (domain-model §3.4).</summary>

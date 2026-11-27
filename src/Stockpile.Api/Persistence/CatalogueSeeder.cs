@@ -283,18 +283,36 @@ internal static class CatalogueSeeder
         db.Brands.AddRange(brandsByCode.Values);
         db.Manufacturers.AddRange(manufacturersByCode.Values);
 
-        // ---- 3. Units of measure (from the harvested retail unit labels) ----
-        var unitsByLabel = new Dictionary<string, UnitOfMeasure>(StringComparer.Ordinal);
+        // ---- 3. Units of measure --------------------------------------------
+        // The unit code is unique across the platform, and units survive a soft
+        // reset, so a code that already exists is never inserted twice. Units come
+        // from the dataset's unit labels plus the standard apparel trade units, so
+        // RFQs can always pick yards, dozens, cones and the like.
+        HashSet<string> existingUnitCodes = (await db.UnitOfMeasures
+                .Select(unit => unit.Code)
+                .ToListAsync(ct))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var unitsByCode = new Dictionary<string, UnitOfMeasure>(StringComparer.OrdinalIgnoreCase);
+        void AddUnit(UnitOfMeasure unit)
+        {
+            if (existingUnitCodes.Contains(unit.Code) || unitsByCode.ContainsKey(unit.Code))
+                return;
+            unitsByCode[unit.Code] = unit;
+        }
+
         foreach (ProductRow product in dataset.Products)
         {
             string? label = ProductSpecValue(product, "unit of measure") ?? product.Unit;
-            if (string.IsNullOrWhiteSpace(label) || unitsByLabel.ContainsKey(label))
-                continue;
-            unitsByLabel[label] = UnitFromLabel(label);
+            if (!string.IsNullOrWhiteSpace(label))
+                AddUnit(UnitFromLabel(label));
         }
-        db.UnitOfMeasures.AddRange(unitsByLabel.Values);
+        foreach (UnitOfMeasure standard in StandardApparelUnits())
+            AddUnit(standard);
+        db.UnitOfMeasures.AddRange(unitsByCode.Values);
 
         // ---- 4. Attribute definitions (spec labels, shared across categories) --
+        // Numeric apparel specs (GSM, width, MOQ, lead time) are typed so they can be
+        // compared and sorted; everything else stays searchable text.
         var attributesByLabel = new Dictionary<string, AttributeDefinition>(StringComparer.Ordinal);
         foreach (ProductRow product in dataset.Products)
         {
@@ -302,12 +320,13 @@ internal static class CatalogueSeeder
             {
                 if (string.IsNullOrWhiteSpace(spec.Label) || attributesByLabel.ContainsKey(spec.Label))
                     continue;
+                bool numeric = NumericAttributeLabels.Contains(spec.Label);
                 attributesByLabel[spec.Label] = new AttributeDefinition
                 {
                     Code = Slugify(spec.Label, 80),
                     DisplayName = spec.Label,
-                    DataType = AttributeDataType.Text,
-                    Searchable = true,
+                    DataType = numeric ? AttributeDataType.Number : AttributeDataType.Text,
+                    Searchable = !numeric,
                 };
             }
         }
@@ -502,11 +521,20 @@ internal static class CatalogueSeeder
                         continue;
                     if (!seen.Add(spec.Label) || !rowAttributeIds.TryGetValue(spec.Label, out Guid attributeId))
                         continue;
+                    decimal? numberValue = NumericAttributeLabels.Contains(spec.Label)
+                        && decimal.TryParse(
+                            spec.Value.Trim(),
+                            NumberStyles.AllowDecimalPoint,
+                            CultureInfo.InvariantCulture,
+                            out decimal parsedNumber)
+                            ? parsedNumber
+                            : null;
                     children.Add(new ProductAttributeValue
                     {
                         ProductId = productId,
                         AttributeId = attributeId,
                         ValueText = Truncate(spec.Value, 600),
+                        ValueNumber = numberValue,
                     });
                 }
 
@@ -540,6 +568,16 @@ internal static class CatalogueSeeder
             await db.SaveChangesAsync(ct);
         }
 
+        // ---- 7b. Category attribute schema, supplier categories, service areas --
+        // RFQ matching scores suppliers by category overlap and district, so a
+        // supplier with no SupplierCategory row would never receive a lead. Both
+        // are derived from what the dataset already states: the categories a
+        // supplier's products sit in, and the supplier's declared district.
+        AddCategoryAttributes(db, dataset, categoriesByPath, attributesByLabel);
+        AddSupplierCategories(db, dataset, supplierBySlug, categoriesByPath);
+        await AddSupplierServiceAreasAsync(db, dataset, supplierBySlug, ct);
+        await db.SaveChangesAsync(ct);
+
         // ---- 8. Marker + commit ---------------------------------------------
         SystemSetting? marker = await db.SystemSettings.FindAsync([MarkerKey], ct);
         if (marker is null)
@@ -552,6 +590,142 @@ internal static class CatalogueSeeder
     }
 
     // ---------------------------------------------------------------- helpers
+
+    /// <summary>Spec labels stored as numbers so buyers can sort and compare them.</summary>
+    private static readonly HashSet<string> NumericAttributeLabels = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "GSM",
+        "Width (cm)",
+        "MOQ",
+        "Lead Time Days",
+    };
+
+    /// <summary>Labels that describe the listing itself and are not useful as a buyer filter.</summary>
+    private static readonly HashSet<string> NonFilterableLabels = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Unit Of Measure",
+        "Brand",
+    };
+
+    /// <summary>
+    /// Links each category to the attributes its products carry, so category pages
+    /// can offer the right filters (composition for fabric, machine type for
+    /// machines). Numeric attributes are sortable and comparable.
+    /// </summary>
+    private static void AddCategoryAttributes(
+        StockpileDbContext db,
+        CatalogueDataset dataset,
+        Dictionary<string, Category> categoriesByPath,
+        Dictionary<string, AttributeDefinition> attributesByLabel)
+    {
+        foreach (IGrouping<string, ProductRow> group in dataset.Products
+                     .Where(p => p.CategoryPath.Count > 0)
+                     .GroupBy(p => p.CategoryPath[^1].Slug, StringComparer.Ordinal))
+        {
+            if (!categoriesByPath.TryGetValue(group.Key, out Category? category))
+                continue;
+
+            // Stable order: first appearance across the category's products.
+            List<string> labels = group
+                .SelectMany(p => p.Specs)
+                .Select(spec => spec.Label)
+                .Where(label => !string.IsNullOrWhiteSpace(label) && attributesByLabel.ContainsKey(label))
+                .Distinct(StringComparer.Ordinal)
+                .ToList();
+
+            for (int index = 0; index < labels.Count; index++)
+            {
+                string label = labels[index];
+                bool numeric = NumericAttributeLabels.Contains(label);
+                db.CategoryAttributeDefinitions.Add(new CategoryAttributeDefinition
+                {
+                    CategoryId = category.PublicId,
+                    AttributeId = attributesByLabel[label].PublicId,
+                    IsRequired = false,
+                    IsFilterable = !NonFilterableLabels.Contains(label) && !numeric,
+                    IsSortable = numeric,
+                    IsComparable = !NonFilterableLabels.Contains(label),
+                    SortOrder = index,
+                });
+            }
+        }
+    }
+
+    /// <summary>
+    /// One SupplierCategory per (supplier, category) the supplier lists products in.
+    /// The category holding the most of the supplier's products is Primary; the
+    /// rest are Secondary.
+    /// </summary>
+    private static void AddSupplierCategories(
+        StockpileDbContext db,
+        CatalogueDataset dataset,
+        Dictionary<string, Supplier> supplierBySlug,
+        Dictionary<string, Category> categoriesByPath)
+    {
+        foreach (IGrouping<string, ProductRow> bySupplier in dataset.Products
+                     .GroupBy(p => p.SupplierSlug, StringComparer.Ordinal))
+        {
+            if (!supplierBySlug.TryGetValue(bySupplier.Key, out Supplier? supplier))
+                continue;
+
+            List<IGrouping<string, ProductRow>> categories = bySupplier
+                .Where(p => p.CategoryPath.Count > 0)
+                .GroupBy(p => p.CategoryPath[^1].Slug, StringComparer.Ordinal)
+                .OrderByDescending(g => g.Count())
+                .ThenBy(g => g.Key, StringComparer.Ordinal)
+                .ToList();
+
+            for (int index = 0; index < categories.Count; index++)
+            {
+                if (!categoriesByPath.TryGetValue(categories[index].Key, out Category? category))
+                    continue;
+
+                db.SupplierCategories.Add(new SupplierCategory
+                {
+                    SupplierId = supplier.PublicId,
+                    CategoryId = category.PublicId,
+                    SpecialtyLevel = index == 0 ? SpecialtyLevel.Primary : SpecialtyLevel.Secondary,
+                    Quotable = true,
+                });
+            }
+        }
+    }
+
+    /// <summary>
+    /// Maps each supplier's declared district onto the reference geography. A
+    /// district the platform does not know is skipped, never invented.
+    /// </summary>
+    private static async Task AddSupplierServiceAreasAsync(
+        StockpileDbContext db,
+        CatalogueDataset dataset,
+        Dictionary<string, Supplier> supplierBySlug,
+        CancellationToken ct)
+    {
+        HashSet<string> knownDistricts = (await db.Districts
+                .Select(district => district.Code)
+                .ToListAsync(ct))
+            .ToHashSet(StringComparer.Ordinal);
+
+        foreach (SupplierRow row in dataset.Suppliers)
+        {
+            if (string.IsNullOrWhiteSpace(row.District)
+                || !supplierBySlug.TryGetValue(row.Slug, out Supplier? supplier))
+            {
+                continue;
+            }
+
+            string code = Slugify(row.District, 20);
+            if (!knownDistricts.Contains(code))
+                continue;
+
+            db.SupplierServiceAreas.Add(new SupplierServiceArea
+            {
+                SupplierId = supplier.PublicId,
+                DistrictCode = code,
+                IsDefault = true,
+            });
+        }
+    }
 
     private static string ResolveDatasetPath(IConfiguration configuration, string contentRootPath)
     {
@@ -705,18 +879,74 @@ internal static class CatalogueSeeder
             _ => PriceState.OnRequest,
         };
 
-    private static UnitOfMeasure UnitFromLabel(string label)
-        => label.Trim() switch
+    /// <summary>
+    /// Maps a dataset unit label onto a platform unit. Both the short trade labels
+    /// ("Kg", "Meters", "Nos.") and the long retail labels resolve to the same
+    /// canonical code, so two spellings of one unit can never collide on the
+    /// unique unit code.
+    /// </summary>
+    internal static UnitOfMeasure UnitFromLabel(string label)
+        => label.Trim().ToLowerInvariant() switch
         {
-            "Nos." => new UnitOfMeasure { Code = "each", Name = "Each", PluralName = "Each", DimensionKind = DimensionKind.Count },
-            "Linear feet (ft)" => new UnitOfMeasure { Code = "lft", Name = "Linear Foot", PluralName = "Linear Feet", DimensionKind = DimensionKind.Length },
-            "Sq. Feet (ft2)" => new UnitOfMeasure { Code = "sqft", Name = "Square Foot", PluralName = "Square Feet", DimensionKind = DimensionKind.Area },
-            "Kilograms (kg)" => new UnitOfMeasure { Code = "kg", Name = "Kilogram", PluralName = "Kilograms", DimensionKind = DimensionKind.Mass },
-            "Meters (m)" => new UnitOfMeasure { Code = "m", Name = "Metre", PluralName = "Metres", DimensionKind = DimensionKind.Length },
-            "Sq. Meters (m2)" => new UnitOfMeasure { Code = "sqm", Name = "Square Metre", PluralName = "Square Metres", DimensionKind = DimensionKind.Area },
-            "Millimeters (mm)" => new UnitOfMeasure { Code = "mm", Name = "Millimetre", PluralName = "Millimetres", DimensionKind = DimensionKind.Length },
-            _ => new UnitOfMeasure { Code = Slugify(label, 80), Name = label.Trim(), PluralName = label.Trim(), DimensionKind = DimensionKind.Count },
+            "nos." or "nos" or "pcs" or "piece" or "pieces" or "each"
+                => Unit("each", "Each", "Each", DimensionKind.Count),
+            "kg" or "kgs" or "kilograms (kg)" or "kilogram"
+                => Unit("kg", "Kilogram", "Kilograms", DimensionKind.Mass),
+            "meters" or "metres" or "meter" or "metre" or "meters (m)" or "m"
+                => Unit("m", "Metre", "Metres", DimensionKind.Length),
+            "sq. meters (m2)" or "sqm"
+                => Unit("sqm", "Square Metre", "Square Metres", DimensionKind.Area),
+            "yards" or "yard" or "yd" or "yds"
+                => Unit("yd", "Yard", "Yards", DimensionKind.Length),
+            "set" or "sets"
+                => Unit("set", "Set", "Sets", DimensionKind.Count),
+            "dozen" or "dz" or "doz"
+                => Unit("dozen", "Dozen", "Dozens", DimensionKind.Count),
+            "gross"
+                => Unit("gross", "Gross", "Gross", DimensionKind.Count),
+            "cone" or "cones"
+                => Unit("cone", "Cone", "Cones", DimensionKind.Count),
+            "pack" or "packs"
+                => Unit("pack", "Pack", "Packs", DimensionKind.Count),
+            "lot" or "lots"
+                => Unit("lot", "Lot", "Lots", DimensionKind.Count),
+            "style" or "styles"
+                => Unit("style", "Style", "Styles", DimensionKind.Count),
+            "project" or "projects"
+                => Unit("project", "Project", "Projects", DimensionKind.Count),
+            "hour" or "hours" or "hr"
+                => Unit("hour", "Hour", "Hours", DimensionKind.Time),
+            "day" or "days"
+                => Unit("day", "Day", "Days", DimensionKind.Time),
+            "month" or "months"
+                => Unit("month", "Month", "Months", DimensionKind.Time),
+            _ => Unit(Slugify(label, 80), label.Trim(), label.Trim(), DimensionKind.Count),
         };
+
+    /// <summary>Standard apparel trade units that RFQs can always choose from.</summary>
+    internal static IEnumerable<UnitOfMeasure> StandardApparelUnits()
+    {
+        yield return Unit("each", "Each", "Each", DimensionKind.Count);
+        yield return Unit("kg", "Kilogram", "Kilograms", DimensionKind.Mass);
+        yield return Unit("m", "Metre", "Metres", DimensionKind.Length);
+        yield return Unit("yd", "Yard", "Yards", DimensionKind.Length);
+        yield return Unit("sqm", "Square Metre", "Square Metres", DimensionKind.Area);
+        yield return Unit("roll", "Roll", "Rolls", DimensionKind.Count);
+        yield return Unit("dozen", "Dozen", "Dozens", DimensionKind.Count);
+        yield return Unit("gross", "Gross", "Gross", DimensionKind.Count);
+        yield return Unit("set", "Set", "Sets", DimensionKind.Count);
+        yield return Unit("pack", "Pack", "Packs", DimensionKind.Count);
+        yield return Unit("cone", "Cone", "Cones", DimensionKind.Count);
+        yield return Unit("lot", "Lot", "Lots", DimensionKind.Count);
+        yield return Unit("style", "Style", "Styles", DimensionKind.Count);
+        yield return Unit("project", "Project", "Projects", DimensionKind.Count);
+        yield return Unit("hour", "Hour", "Hours", DimensionKind.Time);
+        yield return Unit("day", "Day", "Days", DimensionKind.Time);
+        yield return Unit("month", "Month", "Months", DimensionKind.Time);
+    }
+
+    private static UnitOfMeasure Unit(string code, string name, string pluralName, DimensionKind dimension)
+        => new() { Code = code, Name = name, PluralName = pluralName, DimensionKind = dimension };
 
     // ------------------------------------------------------- dataset DTOs
 
@@ -744,7 +974,7 @@ internal static class CatalogueSeeder
     internal sealed record SupplierRow(
         string Slug, string DisplayName, string Url, bool Verified, string? About,
         string? Website, string? Phone, string? Email, string? Location,
-        LatLngRow? LatLng, int? ProductsCount, string? LogoFile);
+        LatLngRow? LatLng, int? ProductsCount, string? LogoFile, string? District = null);
 
     internal sealed record LatLngRow(double Lat, double Lng);
 

@@ -1,4 +1,4 @@
--- ============================================================================
+﻿-- ============================================================================
 --  ApparelDotz rebrand — catalogue + content + plan reset
 --  ---------------------------------------------------------------------------
 --  Clears construction harvest data so the next API boot can re-seed from:
@@ -65,7 +65,14 @@ IF OBJECT_ID(N'dbo.AttributeOptions', N'U') IS NOT NULL DELETE FROM dbo.Attribut
 IF OBJECT_ID(N'dbo.AttributeDefinitions', N'U') IS NOT NULL DELETE FROM dbo.AttributeDefinitions;
 IF OBJECT_ID(N'dbo.Brands', N'U') IS NOT NULL DELETE FROM dbo.Brands;
 IF OBJECT_ID(N'dbo.Manufacturers', N'U') IS NOT NULL DELETE FROM dbo.Manufacturers;
-/* Keep shared UnitOfMeasures if present — seeder adds missing labels. */
+/* Units and harvested media belong to the old construction/Stockpile data. The
+   seeder re-creates the apparel units; MediaAssets rows harvested from the old
+   storefront are orphaned once products/suppliers/content are gone. Every table
+   that references them was cleared above, so these deletes cannot violate an FK. */
+IF OBJECT_ID(N'dbo.UnitOfMeasures', N'U') IS NOT NULL DELETE FROM dbo.UnitOfMeasures;
+IF OBJECT_ID(N'dbo.SupplierPublicPageConfigs', N'U') IS NOT NULL DELETE FROM dbo.SupplierPublicPageConfigs;
+IF OBJECT_ID(N'dbo.MediaAssets', N'U') IS NOT NULL
+    DELETE FROM dbo.MediaAssets WHERE ProvenanceSourceUrl LIKE N'https://stockpile.lk/%';
 
 /* ---- Editorial content --------------------------------------------------- */
 IF OBJECT_ID(N'dbo.ContentItemTags', N'U') IS NOT NULL DELETE FROM dbo.ContentItemTags;
@@ -93,5 +100,7 @@ SELECT
     (SELECT COUNT(*) FROM dbo.Categories) AS Categories,
     (SELECT COUNT(*) FROM dbo.ContentItems) AS ContentItems,
     (SELECT COUNT(*) FROM dbo.SubscriptionPlans) AS SubscriptionPlans,
+    (SELECT COUNT(*) FROM dbo.UnitOfMeasures) AS UnitOfMeasures,
+    (SELECT COUNT(*) FROM dbo.MediaAssets) AS MediaAssets,
     (SELECT COUNT(*) FROM dbo.SystemSettings WHERE [Key] LIKE N'%.seeded.%') AS SeedMarkers;
 GO

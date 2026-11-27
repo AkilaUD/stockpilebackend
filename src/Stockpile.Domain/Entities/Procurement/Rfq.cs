@@ -44,7 +44,8 @@ public sealed class Rfq : AuditableEntity
 
     public bool SubstitutionsAllowed { get; set; }
 
-    public string? SiteConditions { get; set; }
+    /// <summary>Production and delivery notes: sampling, packing, labelling, compliance.</summary>
+    public string? ProductionNotes { get; set; }
 
     public string? SpecialInstructions { get; set; }
 
@@ -109,7 +110,7 @@ public sealed class RfqMatch
     /// <summary>Transparent rule output (§3.8 step 8) — this slice scores by category overlap.</summary>
     public decimal MatchScore { get; set; }
 
-    /// <summary>Human-readable reasons, e.g. <c>category:plumbing · category:hardware</c>.</summary>
+    /// <summary>Human-readable reasons, e.g. <c>category:fabric · category:trims</c>.</summary>
     public string MatchReasons { get; set; } = string.Empty;
 
     public DateTime? NotifiedAt { get; set; }
