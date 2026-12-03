@@ -1,0 +1,2482 @@
+{
+  "generatedAt": "2026-11-27T13:39:12.048244+00:00",
+  "source": "appareldotz-apparel-sample-seed",
+  "counts": {
+    "categories": 13,
+    "suppliers": 8,
+    "products": 37,
+    "media": 0
+  },
+  "categories": [
+    {
+      "slug": "fabric",
+      "path": "fabric",
+      "url": "https://appareldotz.com/en/fabric.html",
+      "name": "Fabric",
+      "nameSi": "Fabric",
+      "description": "Fabric for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 5,
+      "imageFile": null
+    },
+    {
+      "slug": "trims",
+      "path": "trims",
+      "url": "https://appareldotz.com/en/trims.html",
+      "name": "Trims",
+      "nameSi": "Trims",
+      "description": "Trims for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 5,
+      "imageFile": null
+    },
+    {
+      "slug": "packing",
+      "path": "packing",
+      "url": "https://appareldotz.com/en/packing.html",
+      "name": "Packing",
+      "nameSi": "Packing",
+      "description": "Packing for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 4,
+      "imageFile": null
+    },
+    {
+      "slug": "machines",
+      "path": "machines",
+      "url": "https://appareldotz.com/en/machines.html",
+      "name": "Machines",
+      "nameSi": "Machines",
+      "description": "Machines for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 4,
+      "imageFile": null
+    },
+    {
+      "slug": "constructions",
+      "path": "constructions",
+      "url": "https://appareldotz.com/en/constructions.html",
+      "name": "Constructions",
+      "nameSi": "Constructions",
+      "description": "Constructions for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 2,
+      "imageFile": null
+    },
+    {
+      "slug": "w-offs",
+      "path": "w-offs",
+      "url": "https://appareldotz.com/en/w-offs.html",
+      "name": "W/OFFs",
+      "nameSi": "W/OFFs",
+      "description": "W/OFFs for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 2,
+      "imageFile": null
+    },
+    {
+      "slug": "services",
+      "path": "services",
+      "url": "https://appareldotz.com/en/services.html",
+      "name": "Services",
+      "nameSi": "Services",
+      "description": "Services for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 3,
+      "imageFile": null
+    },
+    {
+      "slug": "non-production-items",
+      "path": "non-production-items",
+      "url": "https://appareldotz.com/en/non-production-items.html",
+      "name": "Non Production items",
+      "nameSi": "Non Production items",
+      "description": "Non Production items for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 2,
+      "imageFile": null
+    },
+    {
+      "slug": "back-offices-in-sl",
+      "path": "back-offices-in-sl",
+      "url": "https://appareldotz.com/en/back-offices-in-sl.html",
+      "name": "Back offices in SL",
+      "nameSi": "Back offices in SL",
+      "description": "Back offices in SL for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 2,
+      "imageFile": null
+    },
+    {
+      "slug": "factory-for-sale",
+      "path": "factory-for-sale",
+      "url": "https://appareldotz.com/en/factory-for-sale.html",
+      "name": "Factory for sale",
+      "nameSi": "Factory for sale",
+      "description": "Factory for sale for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 1,
+      "imageFile": null
+    },
+    {
+      "slug": "thread-shop",
+      "path": "thread-shop",
+      "url": "https://appareldotz.com/en/thread-shop.html",
+      "name": "Thread shop",
+      "nameSi": "Thread shop",
+      "description": "Thread shop for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 3,
+      "imageFile": null
+    },
+    {
+      "slug": "erp-support",
+      "path": "erp-support",
+      "url": "https://appareldotz.com/en/erp-support.html",
+      "name": "ERP support",
+      "nameSi": "ERP support",
+      "description": "ERP support for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 2,
+      "imageFile": null
+    },
+    {
+      "slug": "finance-and-taxation",
+      "path": "finance-and-taxation",
+      "url": "https://appareldotz.com/en/finance-and-taxation.html",
+      "name": "Finance and taxation",
+      "nameSi": "Finance and taxation",
+      "description": "Finance and taxation for apparel buyers and suppliers on ApparelDotz.com.",
+      "productCount": 2,
+      "imageFile": null
+    }
+  ],
+  "suppliers": [
+    {
+      "slug": "lanka-fabric-mills",
+      "displayName": "Lanka Fabric Mills",
+      "url": "https://appareldotz.com/en/lanka-fabric-mills",
+      "verified": true,
+      "about": "Knitted and woven apparel fabrics.",
+      "website": null,
+      "phone": null,
+      "email": "hello@lankafabricmills.example",
+      "location": "Colombo, Sri Lanka",
+      "latLng": null,
+      "productsCount": null,
+      "logoFile": null,
+      "district": "Colombo"
+    },
+    {
+      "slug": "trim-hub-asia",
+      "displayName": "Trim Hub Asia",
+      "url": "https://appareldotz.com/en/trim-hub-asia",
+      "verified": true,
+      "about": "Buttons, zippers, labels and sewing trims.",
+      "website": null,
+      "phone": null,
+      "email": "hello@trimhubasia.example",
+      "location": "Gampaha, Sri Lanka",
+      "latLng": null,
+      "productsCount": null,
+      "logoFile": null,
+      "district": "Gampaha"
+    },
+    {
+      "slug": "packright-garments",
+      "displayName": "PackRight Garments",
+      "url": "https://appareldotz.com/en/packright-garments",
+      "verified": true,
+      "about": "Poly bags, hangers and export packing.",
+      "website": null,
+      "phone": null,
+      "email": "hello@packrightgarments.example",
+      "location": "Kalutara, Sri Lanka",
+      "latLng": null,
+      "productsCount": null,
+      "logoFile": null,
+      "district": "Kalutara"
+    },
+    {
+      "slug": "sewtech-machines",
+      "displayName": "SewTech Machines",
+      "url": "https://appareldotz.com/en/sewtech-machines",
+      "verified": true,
+      "about": "Industrial sewing and finishing machines.",
+      "website": null,
+      "phone": null,
+      "email": "hello@sewtechmachines.example",
+      "location": "Kandy, Sri Lanka",
+      "latLng": null,
+      "productsCount": null,
+      "logoFile": null,
+      "district": "Kandy"
+    },
+    {
+      "slug": "capacity-connect",
+      "displayName": "Capacity Connect",
+      "url": "https://appareldotz.com/en/capacity-connect",
+      "verified": true,
+      "about": "Open sewing capacity and CM/CMT services.",
+      "website": null,
+      "phone": null,
+      "email": "hello@capacityconnect.example",
+      "location": "Colombo, Sri Lanka",
+      "latLng": null,
+      "productsCount": null,
+      "logoFile": null,
+      "district": "Colombo"
+    },
+    {
+      "slug": "thread-house-sl",
+      "displayName": "Thread House SL",
+      "url": "https://appareldotz.com/en/thread-house-sl",
+      "verified": true,
+      "about": "Apparel sewing threads and specialty yarns.",
+      "website": null,
+      "phone": null,
+      "email": "hello@threadhousesl.example",
+      "location": "Colombo, Sri Lanka",
+      "latLng": null,
+      "productsCount": null,
+      "logoFile": null,
+      "district": "Colombo"
+    },
+    {
+      "slug": "merch-desk-sl",
+      "displayName": "Merch Desk SL",
+      "url": "https://appareldotz.com/en/merch-desk-sl",
+      "verified": true,
+      "about": "Back-office merchandising support in Sri Lanka.",
+      "website": null,
+      "phone": null,
+      "email": "hello@merchdesksl.example",
+      "location": "Colombo, Sri Lanka",
+      "latLng": null,
+      "productsCount": null,
+      "logoFile": null,
+      "district": "Colombo"
+    },
+    {
+      "slug": "erp-apparel-assist",
+      "displayName": "ERP Apparel Assist",
+      "url": "https://appareldotz.com/en/erp-apparel-assist",
+      "verified": true,
+      "about": "ERP setup and apparel ops support.",
+      "website": null,
+      "phone": null,
+      "email": "hello@erpapparelassist.example",
+      "location": "Colombo, Sri Lanka",
+      "latLng": null,
+      "productsCount": null,
+      "logoFile": null,
+      "district": "Colombo"
+    }
+  ],
+  "products": [
+    {
+      "slug": "cot-jersey-180",
+      "url": "https://appareldotz.com/en/cot-jersey-180.html",
+      "sku": "COT-JERSEY-180",
+      "name": "Cotton jersey 180 GSM — solid",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Lanka Fabric Mills",
+      "categoryPath": [
+        {
+          "name": "Fabric",
+          "slug": "fabric"
+        }
+      ],
+      "supplierSlug": "lanka-fabric-mills",
+      "supplierName": "Lanka Fabric Mills",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Cotton jersey 180 GSM — solid. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Kg"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Cotton"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Composition",
+          "value": "100% cotton"
+        },
+        {
+          "label": "GSM",
+          "value": "180"
+        },
+        {
+          "label": "Width (cm)",
+          "value": "180"
+        },
+        {
+          "label": "Construction",
+          "value": "Single jersey knit"
+        },
+        {
+          "label": "Colour",
+          "value": "Solid dyed"
+        },
+        {
+          "label": "MOQ",
+          "value": "500"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "21"
+        }
+      ],
+      "leadTimeDays": 21,
+      "unit": "Kg",
+      "material": "Cotton",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "poly-interlock-220",
+      "url": "https://appareldotz.com/en/poly-interlock-220.html",
+      "sku": "POLY-INTERLOCK-220",
+      "name": "Polyester interlock 220 GSM",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Lanka Fabric Mills",
+      "categoryPath": [
+        {
+          "name": "Fabric",
+          "slug": "fabric"
+        }
+      ],
+      "supplierSlug": "lanka-fabric-mills",
+      "supplierName": "Lanka Fabric Mills",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Polyester interlock 220 GSM. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Kg"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Polyester"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Composition",
+          "value": "100% polyester"
+        },
+        {
+          "label": "GSM",
+          "value": "220"
+        },
+        {
+          "label": "Width (cm)",
+          "value": "170"
+        },
+        {
+          "label": "Construction",
+          "value": "Interlock knit"
+        },
+        {
+          "label": "Colour",
+          "value": "Solid dyed"
+        },
+        {
+          "label": "MOQ",
+          "value": "500"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "21"
+        }
+      ],
+      "leadTimeDays": 21,
+      "unit": "Kg",
+      "material": "Polyester",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "linen-blend-shirting",
+      "url": "https://appareldotz.com/en/linen-blend-shirting.html",
+      "sku": "LINEN-BLEND-SHIRTING",
+      "name": "Linen blend shirting — yarn dyed",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Lanka Fabric Mills",
+      "categoryPath": [
+        {
+          "name": "Fabric",
+          "slug": "fabric"
+        }
+      ],
+      "supplierSlug": "lanka-fabric-mills",
+      "supplierName": "Lanka Fabric Mills",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Linen blend shirting — yarn dyed. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Meters"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Linen blend"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Composition",
+          "value": "55% linen, 45% cotton"
+        },
+        {
+          "label": "GSM",
+          "value": "140"
+        },
+        {
+          "label": "Width (cm)",
+          "value": "145"
+        },
+        {
+          "label": "Construction",
+          "value": "Plain weave"
+        },
+        {
+          "label": "Colour",
+          "value": "Yarn dyed"
+        },
+        {
+          "label": "MOQ",
+          "value": "500"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "21"
+        }
+      ],
+      "leadTimeDays": 21,
+      "unit": "Meters",
+      "material": "Linen blend",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "rib-1x1-cuff",
+      "url": "https://appareldotz.com/en/rib-1x1-cuff.html",
+      "sku": "RIB-1X1-CUFF",
+      "name": "1x1 rib cuffing fabric",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Lanka Fabric Mills",
+      "categoryPath": [
+        {
+          "name": "Fabric",
+          "slug": "fabric"
+        }
+      ],
+      "supplierSlug": "lanka-fabric-mills",
+      "supplierName": "Lanka Fabric Mills",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "1x1 rib cuffing fabric. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Kg"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Cotton"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Composition",
+          "value": "95% cotton, 5% elastane"
+        },
+        {
+          "label": "GSM",
+          "value": "240"
+        },
+        {
+          "label": "Width (cm)",
+          "value": "90"
+        },
+        {
+          "label": "Construction",
+          "value": "1x1 rib knit"
+        },
+        {
+          "label": "Colour",
+          "value": "Solid dyed"
+        },
+        {
+          "label": "MOQ",
+          "value": "500"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "21"
+        }
+      ],
+      "leadTimeDays": 21,
+      "unit": "Kg",
+      "material": "Cotton",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "denim-11oz",
+      "url": "https://appareldotz.com/en/denim-11oz.html",
+      "sku": "DENIM-11OZ",
+      "name": "11 oz stretch denim",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Lanka Fabric Mills",
+      "categoryPath": [
+        {
+          "name": "Fabric",
+          "slug": "fabric"
+        }
+      ],
+      "supplierSlug": "lanka-fabric-mills",
+      "supplierName": "Lanka Fabric Mills",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "11 oz stretch denim. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Meters"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Cotton"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Composition",
+          "value": "98% cotton, 2% elastane"
+        },
+        {
+          "label": "GSM",
+          "value": "370"
+        },
+        {
+          "label": "Width (cm)",
+          "value": "150"
+        },
+        {
+          "label": "Construction",
+          "value": "3/1 twill weave"
+        },
+        {
+          "label": "Colour",
+          "value": "Indigo"
+        },
+        {
+          "label": "MOQ",
+          "value": "500"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "21"
+        }
+      ],
+      "leadTimeDays": 21,
+      "unit": "Meters",
+      "material": "Cotton",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "ykk-coil-5",
+      "url": "https://appareldotz.com/en/ykk-coil-5.html",
+      "sku": "YKK-COIL-5",
+      "name": "Coil zipper #5 — apparel grade",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Trim Hub Asia",
+      "categoryPath": [
+        {
+          "name": "Trims",
+          "slug": "trims"
+        }
+      ],
+      "supplierSlug": "trim-hub-asia",
+      "supplierName": "Trim Hub Asia",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Coil zipper #5 — apparel grade. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Nos."
+        },
+        {
+          "label": "Primary Material",
+          "value": "Metal/plastic"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Trim Type",
+          "value": "Zipper"
+        },
+        {
+          "label": "Size",
+          "value": "#5 coil"
+        },
+        {
+          "label": "Finish",
+          "value": "Metal-look"
+        },
+        {
+          "label": "MOQ",
+          "value": "1000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
+        }
+      ],
+      "leadTimeDays": 14,
+      "unit": "Nos.",
+      "material": "Metal/plastic",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "btn-4h-18l",
+      "url": "https://appareldotz.com/en/btn-4h-18l.html",
+      "sku": "BTN-4H-18L",
+      "name": "4-hole resin button 18L",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Trim Hub Asia",
+      "categoryPath": [
+        {
+          "name": "Trims",
+          "slug": "trims"
+        }
+      ],
+      "supplierSlug": "trim-hub-asia",
+      "supplierName": "Trim Hub Asia",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "4-hole resin button 18L. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Gross"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Resin"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Trim Type",
+          "value": "Button"
+        },
+        {
+          "label": "Size",
+          "value": "18L (11.5 mm)"
+        },
+        {
+          "label": "Finish",
+          "value": "Matt"
+        },
+        {
+          "label": "MOQ",
+          "value": "1000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
+        }
+      ],
+      "leadTimeDays": 14,
+      "unit": "Gross",
+      "material": "Resin",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "woven-label-main",
+      "url": "https://appareldotz.com/en/woven-label-main.html",
+      "sku": "WOVEN-LABEL-MAIN",
+      "name": "Main woven label — custom",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Trim Hub Asia",
+      "categoryPath": [
+        {
+          "name": "Trims",
+          "slug": "trims"
+        }
+      ],
+      "supplierSlug": "trim-hub-asia",
+      "supplierName": "Trim Hub Asia",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Main woven label — custom. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Nos."
+        },
+        {
+          "label": "Primary Material",
+          "value": "Polyester"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Trim Type",
+          "value": "Label"
+        },
+        {
+          "label": "Size",
+          "value": "Custom"
+        },
+        {
+          "label": "Finish",
+          "value": "Damask woven"
+        },
+        {
+          "label": "MOQ",
+          "value": "1000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
+        }
+      ],
+      "leadTimeDays": 14,
+      "unit": "Nos.",
+      "material": "Polyester",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "care-label-set",
+      "url": "https://appareldotz.com/en/care-label-set.html",
+      "sku": "CARE-LABEL-SET",
+      "name": "Care label set — multi-language",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Trim Hub Asia",
+      "categoryPath": [
+        {
+          "name": "Trims",
+          "slug": "trims"
+        }
+      ],
+      "supplierSlug": "trim-hub-asia",
+      "supplierName": "Trim Hub Asia",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Care label set — multi-language. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Nos."
+        },
+        {
+          "label": "Primary Material",
+          "value": "Satin"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Trim Type",
+          "value": "Label"
+        },
+        {
+          "label": "Size",
+          "value": "Standard care set"
+        },
+        {
+          "label": "Finish",
+          "value": "Printed satin"
+        },
+        {
+          "label": "MOQ",
+          "value": "1000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
+        }
+      ],
+      "leadTimeDays": 14,
+      "unit": "Nos.",
+      "material": "Satin",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "elastic-waist-25mm",
+      "url": "https://appareldotz.com/en/elastic-waist-25mm.html",
+      "sku": "ELASTIC-WAIST-25MM",
+      "name": "Waist elastic 25 mm",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Trim Hub Asia",
+      "categoryPath": [
+        {
+          "name": "Trims",
+          "slug": "trims"
+        }
+      ],
+      "supplierSlug": "trim-hub-asia",
+      "supplierName": "Trim Hub Asia",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Waist elastic 25 mm. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Meters"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Elastic"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Trim Type",
+          "value": "Elastic"
+        },
+        {
+          "label": "Size",
+          "value": "25 mm"
+        },
+        {
+          "label": "Finish",
+          "value": "Knitted"
+        },
+        {
+          "label": "MOQ",
+          "value": "1000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
+        }
+      ],
+      "leadTimeDays": 14,
+      "unit": "Meters",
+      "material": "Elastic",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "polybag-clear-l",
+      "url": "https://appareldotz.com/en/polybag-clear-l.html",
+      "sku": "POLYBAG-CLEAR-L",
+      "name": "Clear poly bag — large garment",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "PackRight Garments",
+      "categoryPath": [
+        {
+          "name": "Packing",
+          "slug": "packing"
+        }
+      ],
+      "supplierSlug": "packright-garments",
+      "supplierName": "PackRight Garments",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Clear poly bag — large garment. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Nos."
+        },
+        {
+          "label": "Primary Material",
+          "value": "PE"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Packing Type",
+          "value": "Poly bag"
+        },
+        {
+          "label": "Dimensions",
+          "value": "45 x 60 cm"
+        },
+        {
+          "label": "Finish",
+          "value": "Self-adhesive seal"
+        },
+        {
+          "label": "MOQ",
+          "value": "5000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "10"
+        }
+      ],
+      "leadTimeDays": 10,
+      "unit": "Nos.",
+      "material": "PE",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "hanger-adult",
+      "url": "https://appareldotz.com/en/hanger-adult.html",
+      "sku": "HANGER-ADULT",
+      "name": "Adult garment hanger",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "PackRight Garments",
+      "categoryPath": [
+        {
+          "name": "Packing",
+          "slug": "packing"
+        }
+      ],
+      "supplierSlug": "packright-garments",
+      "supplierName": "PackRight Garments",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Adult garment hanger. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Nos."
+        },
+        {
+          "label": "Primary Material",
+          "value": "Plastic"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Packing Type",
+          "value": "Hanger"
+        },
+        {
+          "label": "Dimensions",
+          "value": "42 cm"
+        },
+        {
+          "label": "Finish",
+          "value": "Notched"
+        },
+        {
+          "label": "MOQ",
+          "value": "5000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "10"
+        }
+      ],
+      "leadTimeDays": 10,
+      "unit": "Nos.",
+      "material": "Plastic",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "tissue-sheets",
+      "url": "https://appareldotz.com/en/tissue-sheets.html",
+      "sku": "TISSUE-SHEETS",
+      "name": "Acid-free tissue sheets",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "PackRight Garments",
+      "categoryPath": [
+        {
+          "name": "Packing",
+          "slug": "packing"
+        }
+      ],
+      "supplierSlug": "packright-garments",
+      "supplierName": "PackRight Garments",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Acid-free tissue sheets. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Pack"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Paper"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Packing Type",
+          "value": "Tissue"
+        },
+        {
+          "label": "Dimensions",
+          "value": "50 x 75 cm"
+        },
+        {
+          "label": "Finish",
+          "value": "Acid free"
+        },
+        {
+          "label": "MOQ",
+          "value": "5000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "10"
+        }
+      ],
+      "leadTimeDays": 10,
+      "unit": "Pack",
+      "material": "Paper",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "export-carton",
+      "url": "https://appareldotz.com/en/export-carton.html",
+      "sku": "EXPORT-CARTON",
+      "name": "Export carton — apparel",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "PackRight Garments",
+      "categoryPath": [
+        {
+          "name": "Packing",
+          "slug": "packing"
+        }
+      ],
+      "supplierSlug": "packright-garments",
+      "supplierName": "PackRight Garments",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Export carton — apparel. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Nos."
+        },
+        {
+          "label": "Primary Material",
+          "value": "Corrugated"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Packing Type",
+          "value": "Carton"
+        },
+        {
+          "label": "Dimensions",
+          "value": "60 x 40 x 40 cm"
+        },
+        {
+          "label": "Finish",
+          "value": "5-ply"
+        },
+        {
+          "label": "MOQ",
+          "value": "5000"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "10"
+        }
+      ],
+      "leadTimeDays": 10,
+      "unit": "Nos.",
+      "material": "Corrugated",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "sngl-needle-lock",
+      "url": "https://appareldotz.com/en/sngl-needle-lock.html",
+      "sku": "SNGL-NEEDLE-LOCK",
+      "name": "Single needle lockstitch machine",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "SewTech Machines",
+      "categoryPath": [
+        {
+          "name": "Machines",
+          "slug": "machines"
+        }
+      ],
+      "supplierSlug": "sewtech-machines",
+      "supplierName": "SewTech Machines",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Single needle lockstitch machine. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Nos."
+        },
+        {
+          "label": "Primary Material",
+          "value": "Steel"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Machine Type",
+          "value": "Lockstitch"
+        },
+        {
+          "label": "Condition",
+          "value": "New"
+        },
+        {
+          "label": "Power (V)",
+          "value": "220"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "30"
+        }
+      ],
+      "leadTimeDays": 30,
+      "unit": "Nos.",
+      "material": "Steel",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "overlock-4th",
+      "url": "https://appareldotz.com/en/overlock-4th.html",
+      "sku": "OVERLOCK-4TH",
+      "name": "4-thread overlock machine",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "SewTech Machines",
+      "categoryPath": [
+        {
+          "name": "Machines",
+          "slug": "machines"
+        }
+      ],
+      "supplierSlug": "sewtech-machines",
+      "supplierName": "SewTech Machines",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "4-thread overlock machine. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Nos."
+        },
+        {
+          "label": "Primary Material",
+          "value": "Steel"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Machine Type",
+          "value": "Overlock"
+        },
+        {
+          "label": "Condition",
+          "value": "New"
+        },
+        {
+          "label": "Power (V)",
+          "value": "220"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "30"
+        }
+      ],
+      "leadTimeDays": 30,
+      "unit": "Nos.",
+      "material": "Steel",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "coverstitch",
+      "url": "https://appareldotz.com/en/coverstitch.html",
+      "sku": "COVERSTITCH",
+      "name": "Coverstitch machine",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "SewTech Machines",
+      "categoryPath": [
+        {
+          "name": "Machines",
+          "slug": "machines"
+        }
+      ],
+      "supplierSlug": "sewtech-machines",
+      "supplierName": "SewTech Machines",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Coverstitch machine. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Nos."
+        },
+        {
+          "label": "Primary Material",
+          "value": "Steel"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Machine Type",
+          "value": "Coverstitch"
+        },
+        {
+          "label": "Condition",
+          "value": "New"
+        },
+        {
+          "label": "Power (V)",
+          "value": "220"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "30"
+        }
+      ],
+      "leadTimeDays": 30,
+      "unit": "Nos.",
+      "material": "Steel",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "fusing-press",
+      "url": "https://appareldotz.com/en/fusing-press.html",
+      "sku": "FUSING-PRESS",
+      "name": "Fusing press — apparel",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "SewTech Machines",
+      "categoryPath": [
+        {
+          "name": "Machines",
+          "slug": "machines"
+        }
+      ],
+      "supplierSlug": "sewtech-machines",
+      "supplierName": "SewTech Machines",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Fusing press — apparel. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Nos."
+        },
+        {
+          "label": "Primary Material",
+          "value": "Steel"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Machine Type",
+          "value": "Fusing press"
+        },
+        {
+          "label": "Condition",
+          "value": "New"
+        },
+        {
+          "label": "Power (V)",
+          "value": "380"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "30"
+        }
+      ],
+      "leadTimeDays": 30,
+      "unit": "Nos.",
+      "material": "Steel",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "pattern-block-set",
+      "url": "https://appareldotz.com/en/pattern-block-set.html",
+      "sku": "PATTERN-BLOCK-SET",
+      "name": "Basic pattern block set — adult",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Capacity Connect",
+      "categoryPath": [
+        {
+          "name": "Constructions",
+          "slug": "constructions"
+        }
+      ],
+      "supplierSlug": "capacity-connect",
+      "supplierName": "Capacity Connect",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Basic pattern block set — adult. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Set"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Card"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
+        }
+      ],
+      "leadTimeDays": 7,
+      "unit": "Set",
+      "material": "Card",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "grading-rules",
+      "url": "https://appareldotz.com/en/grading-rules.html",
+      "sku": "GRADING-RULES",
+      "name": "Apparel grading rules pack",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Capacity Connect",
+      "categoryPath": [
+        {
+          "name": "Constructions",
+          "slug": "constructions"
+        }
+      ],
+      "supplierSlug": "capacity-connect",
+      "supplierName": "Capacity Connect",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Apparel grading rules pack. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Set"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Plastic"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
+        }
+      ],
+      "leadTimeDays": 7,
+      "unit": "Set",
+      "material": "Plastic",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "fabric-woff-mix",
+      "url": "https://appareldotz.com/en/fabric-woff-mix.html",
+      "sku": "FABRIC-WOFF-MIX",
+      "name": "Fabric W/OFF mixed lots",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Trim Hub Asia",
+      "categoryPath": [
+        {
+          "name": "W/OFFs",
+          "slug": "w-offs"
+        }
+      ],
+      "supplierSlug": "trim-hub-asia",
+      "supplierName": "Trim Hub Asia",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Fabric W/OFF mixed lots. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Kg"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Mixed"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "100"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "3"
+        }
+      ],
+      "leadTimeDays": 3,
+      "unit": "Kg",
+      "material": "Mixed",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "trim-woff-assort",
+      "url": "https://appareldotz.com/en/trim-woff-assort.html",
+      "sku": "TRIM-WOFF-ASSORT",
+      "name": "Trim W/OFF assortment",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Trim Hub Asia",
+      "categoryPath": [
+        {
+          "name": "W/OFFs",
+          "slug": "w-offs"
+        }
+      ],
+      "supplierSlug": "trim-hub-asia",
+      "supplierName": "Trim Hub Asia",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Trim W/OFF assortment. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Lot"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Mixed"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "100"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "3"
+        }
+      ],
+      "leadTimeDays": 3,
+      "unit": "Lot",
+      "material": "Mixed",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "cmt-capacity-open",
+      "url": "https://appareldotz.com/en/cmt-capacity-open.html",
+      "sku": "CMT-CAPACITY-OPEN",
+      "name": "Open CMT sewing capacity",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Capacity Connect",
+      "categoryPath": [
+        {
+          "name": "Services",
+          "slug": "services"
+        }
+      ],
+      "supplierSlug": "capacity-connect",
+      "supplierName": "Capacity Connect",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Open CMT sewing capacity. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Dozen"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Service"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
+        }
+      ],
+      "leadTimeDays": 7,
+      "unit": "Dozen",
+      "material": "Service",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "sample-room",
+      "url": "https://appareldotz.com/en/sample-room.html",
+      "sku": "SAMPLE-ROOM",
+      "name": "Sample room development",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Capacity Connect",
+      "categoryPath": [
+        {
+          "name": "Services",
+          "slug": "services"
+        }
+      ],
+      "supplierSlug": "capacity-connect",
+      "supplierName": "Capacity Connect",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Sample room development. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Style"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Service"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
+        }
+      ],
+      "leadTimeDays": 7,
+      "unit": "Style",
+      "material": "Service",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "qa-inline",
+      "url": "https://appareldotz.com/en/qa-inline.html",
+      "sku": "QA-INLINE",
+      "name": "Inline QA inspection",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Capacity Connect",
+      "categoryPath": [
+        {
+          "name": "Services",
+          "slug": "services"
+        }
+      ],
+      "supplierSlug": "capacity-connect",
+      "supplierName": "Capacity Connect",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Inline QA inspection. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Day"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Service"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
+        }
+      ],
+      "leadTimeDays": 7,
+      "unit": "Day",
+      "material": "Service",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "cutting-table-mat",
+      "url": "https://appareldotz.com/en/cutting-table-mat.html",
+      "sku": "CUTTING-TABLE-MAT",
+      "name": "Cutting table mat",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "SewTech Machines",
+      "categoryPath": [
+        {
+          "name": "Non Production items",
+          "slug": "non-production-items"
+        }
+      ],
+      "supplierSlug": "sewtech-machines",
+      "supplierName": "SewTech Machines",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Cutting table mat. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Nos."
+        },
+        {
+          "label": "Primary Material",
+          "value": "PVC"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "10"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
+        }
+      ],
+      "leadTimeDays": 7,
+      "unit": "Nos.",
+      "material": "PVC",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "needle-assort",
+      "url": "https://appareldotz.com/en/needle-assort.html",
+      "sku": "NEEDLE-ASSORT",
+      "name": "Industrial needle assortment",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "SewTech Machines",
+      "categoryPath": [
+        {
+          "name": "Non Production items",
+          "slug": "non-production-items"
+        }
+      ],
+      "supplierSlug": "sewtech-machines",
+      "supplierName": "SewTech Machines",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Industrial needle assortment. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Pack"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Steel"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "10"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
+        }
+      ],
+      "leadTimeDays": 7,
+      "unit": "Pack",
+      "material": "Steel",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "merch-back-office",
+      "url": "https://appareldotz.com/en/merch-back-office.html",
+      "sku": "MERCH-BACK-OFFICE",
+      "name": "Merchandising back office — SL",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Merch Desk SL",
+      "categoryPath": [
+        {
+          "name": "Back offices in SL",
+          "slug": "back-offices-in-sl"
+        }
+      ],
+      "supplierSlug": "merch-desk-sl",
+      "supplierName": "Merch Desk SL",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Merchandising back office — SL. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Month"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Service"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
+        }
+      ],
+      "leadTimeDays": 14,
+      "unit": "Month",
+      "material": "Service",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "order-followup-desk",
+      "url": "https://appareldotz.com/en/order-followup-desk.html",
+      "sku": "ORDER-FOLLOWUP-DESK",
+      "name": "Order follow-up desk — SL",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Merch Desk SL",
+      "categoryPath": [
+        {
+          "name": "Back offices in SL",
+          "slug": "back-offices-in-sl"
+        }
+      ],
+      "supplierSlug": "merch-desk-sl",
+      "supplierName": "Merch Desk SL",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Order follow-up desk — SL. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Month"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Service"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
+        }
+      ],
+      "leadTimeDays": 14,
+      "unit": "Month",
+      "material": "Service",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "factory-listing-info",
+      "url": "https://appareldotz.com/en/factory-listing-info.html",
+      "sku": "FACTORY-LISTING-INFO",
+      "name": "Factory for sale — listing enquiry",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Capacity Connect",
+      "categoryPath": [
+        {
+          "name": "Factory for sale",
+          "slug": "factory-for-sale"
+        }
+      ],
+      "supplierSlug": "capacity-connect",
+      "supplierName": "Capacity Connect",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Factory for sale — listing enquiry. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Lot"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Service"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "30"
+        }
+      ],
+      "leadTimeDays": 30,
+      "unit": "Lot",
+      "material": "Service",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "poly-core-40-2",
+      "url": "https://appareldotz.com/en/poly-core-40-2.html",
+      "sku": "POLY-CORE-40-2",
+      "name": "Poly-core spun thread 40/2",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Thread House SL",
+      "categoryPath": [
+        {
+          "name": "Thread shop",
+          "slug": "thread-shop"
+        }
+      ],
+      "supplierSlug": "thread-house-sl",
+      "supplierName": "Thread House SL",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Poly-core spun thread 40/2. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Cone"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Polyester"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Thread Type",
+          "value": "Poly-core spun"
+        },
+        {
+          "label": "Thread Count",
+          "value": "40/2"
+        },
+        {
+          "label": "Length (m)",
+          "value": "5000"
+        },
+        {
+          "label": "MOQ",
+          "value": "100"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
+        }
+      ],
+      "leadTimeDays": 7,
+      "unit": "Cone",
+      "material": "Polyester",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "embroidery-rayon",
+      "url": "https://appareldotz.com/en/embroidery-rayon.html",
+      "sku": "EMBROIDERY-RAYON",
+      "name": "Embroidery rayon thread set",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Thread House SL",
+      "categoryPath": [
+        {
+          "name": "Thread shop",
+          "slug": "thread-shop"
+        }
+      ],
+      "supplierSlug": "thread-house-sl",
+      "supplierName": "Thread House SL",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Embroidery rayon thread set. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Set"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Rayon"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Thread Type",
+          "value": "Rayon embroidery"
+        },
+        {
+          "label": "Thread Count",
+          "value": "120/2"
+        },
+        {
+          "label": "Length (m)",
+          "value": "1000"
+        },
+        {
+          "label": "MOQ",
+          "value": "100"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
+        }
+      ],
+      "leadTimeDays": 7,
+      "unit": "Set",
+      "material": "Rayon",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "overlock-tex-27",
+      "url": "https://appareldotz.com/en/overlock-tex-27.html",
+      "sku": "OVERLOCK-TEX-27",
+      "name": "Overlock thread Tex 27",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "Thread House SL",
+      "categoryPath": [
+        {
+          "name": "Thread shop",
+          "slug": "thread-shop"
+        }
+      ],
+      "supplierSlug": "thread-house-sl",
+      "supplierName": "Thread House SL",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Overlock thread Tex 27. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Cone"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Polyester"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "Thread Type",
+          "value": "Polyester overlock"
+        },
+        {
+          "label": "Thread Count",
+          "value": "Tex 27"
+        },
+        {
+          "label": "Length (m)",
+          "value": "5000"
+        },
+        {
+          "label": "MOQ",
+          "value": "100"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "7"
+        }
+      ],
+      "leadTimeDays": 7,
+      "unit": "Cone",
+      "material": "Polyester",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "erp-setup-apparel",
+      "url": "https://appareldotz.com/en/erp-setup-apparel.html",
+      "sku": "ERP-SETUP-APPAREL",
+      "name": "Apparel ERP setup support",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "ERP Apparel Assist",
+      "categoryPath": [
+        {
+          "name": "ERP support",
+          "slug": "erp-support"
+        }
+      ],
+      "supplierSlug": "erp-apparel-assist",
+      "supplierName": "ERP Apparel Assist",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Apparel ERP setup support. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Project"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Service"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
+        }
+      ],
+      "leadTimeDays": 14,
+      "unit": "Project",
+      "material": "Service",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "erp-training",
+      "url": "https://appareldotz.com/en/erp-training.html",
+      "sku": "ERP-TRAINING",
+      "name": "ERP user training — apparel ops",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "ERP Apparel Assist",
+      "categoryPath": [
+        {
+          "name": "ERP support",
+          "slug": "erp-support"
+        }
+      ],
+      "supplierSlug": "erp-apparel-assist",
+      "supplierName": "ERP Apparel Assist",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "ERP user training — apparel ops. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Day"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Service"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "14"
+        }
+      ],
+      "leadTimeDays": 14,
+      "unit": "Day",
+      "material": "Service",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "tax-advisory-export",
+      "url": "https://appareldotz.com/en/tax-advisory-export.html",
+      "sku": "TAX-ADVISORY-EXPORT",
+      "name": "Export finance & taxation advisory",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "ERP Apparel Assist",
+      "categoryPath": [
+        {
+          "name": "Finance and taxation",
+          "slug": "finance-and-taxation"
+        }
+      ],
+      "supplierSlug": "erp-apparel-assist",
+      "supplierName": "ERP Apparel Assist",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Export finance & taxation advisory. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Hour"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Service"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "3"
+        }
+      ],
+      "leadTimeDays": 3,
+      "unit": "Hour",
+      "material": "Service",
+      "warranty": "N/A",
+      "images": []
+    },
+    {
+      "slug": "costing-workshop",
+      "url": "https://appareldotz.com/en/costing-workshop.html",
+      "sku": "COSTING-WORKSHOP",
+      "name": "Garment costing workshop",
+      "brand": "ApparelDotz Sample",
+      "manufacturer": "ERP Apparel Assist",
+      "categoryPath": [
+        {
+          "name": "Finance and taxation",
+          "slug": "finance-and-taxation"
+        }
+      ],
+      "supplierSlug": "erp-apparel-assist",
+      "supplierName": "ERP Apparel Assist",
+      "price": null,
+      "currency": "LKR",
+      "availability": "EnquireForAvailability",
+      "priceState": "OnRequest",
+      "description": "Garment costing workshop. Sample listing for ApparelDotz apparel materials and services — request a quote for live pricing.",
+      "specs": [
+        {
+          "label": "Unit Of Measure",
+          "value": "Day"
+        },
+        {
+          "label": "Primary Material",
+          "value": "Service"
+        },
+        {
+          "label": "Brand",
+          "value": "ApparelDotz Sample"
+        },
+        {
+          "label": "Country of Origin",
+          "value": "Sri Lanka"
+        },
+        {
+          "label": "MOQ",
+          "value": "1"
+        },
+        {
+          "label": "Lead Time Days",
+          "value": "3"
+        }
+      ],
+      "leadTimeDays": 3,
+      "unit": "Day",
+      "material": "Service",
+      "warranty": "N/A",
+      "images": []
+    }
+  ]
+}
